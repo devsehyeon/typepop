@@ -1,0 +1,9 @@
+build/
+.build/
+.swiftpm/
+*.mov
+.DS_Store
+xcuserdata/
+# 아이디어 단계에서 뽑은 콘셉트 영상과 데모 원본 영상은 용량이 커서 저장소에 넣지 않는다.
+design/concepts/
+design/demo/*.mp4
