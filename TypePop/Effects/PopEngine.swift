@@ -209,6 +209,8 @@ final class PopEngine {
     var showsCombo = true
     /// 글자 크기 배율. 글자와 터지는 조각을 모두 그 자리 기준으로 줄이고 키운다.
     var sizeScale: CGFloat = 1
+    /// 친 글자 뒤에 까는 받침 (nil이면 없음). 글자가 화면에 묻혀 잘 안 보일 때 쓴다.
+    var plate: GlyphPlate?
     private var lastBackspace: CFTimeInterval = 0
 
     init(overlay: OverlayController, style: PopStyle) {
@@ -226,7 +228,8 @@ final class PopEngine {
         let tone = style.toneIndex(heat: heat)
         let sprite = style.glyph(text, tone: tone)
         let scale = style.glyphScale(heat: heat) * glyphIntensity
-        let node = GlyphNode(sprite: sprite, scale: scale, tilt: style.tilts ? FX.rand(-0.16...0.16) * (1 + heat) : 0)
+        let node = GlyphNode(sprite: sprite, scale: scale, tilt: style.tilts ? FX.rand(-0.16...0.16) * (1 + heat) : 0,
+                             plate: plate)
         container.addSublayer(node.holder)
 
         let rise = (riseHeight + heat * 16 * riseScale) * sizeIntensity
@@ -302,7 +305,7 @@ final class PopEngine {
         let tone = style.toneIndex(heat: heat)
         let sprite = style.glyph(removed, tone: tone)
         let scale = style.glyphScale(heat: heat) * glyphIntensity
-        let node = GlyphNode(sprite: sprite, scale: scale, tilt: 0)
+        let node = GlyphNode(sprite: sprite, scale: scale, tilt: 0, plate: plate)
         container.addSublayer(node.holder)
         let start = origin.offset(FX.rand(-3...3), riseHeight * sizeIntensity)
         node.suck(from: start, into: origin, spin: style.tilts ? (Bool.random() ? 2.8 : -2.8) : 0,
@@ -431,21 +434,40 @@ final class PopEngine {
 
 // MARK: - 글자 노드
 
-/// 글자 하나: 위치와 기울기를 맡는 holder 안에 크기·투명도를 맡는 glyph 레이어가 들어 있다.
+/// 친 글자 뒤에 까는 반투명 받침. 글자가 배경에 묻혀 잘 안 보일 때 설정에서 켠다.
+struct GlyphPlate: Equatable {
+    enum Tone: String, CaseIterable {
+        case dark, light
+    }
+    var tone: Tone
+    /// 받침의 진하기 (0.2 ~ 1)
+    var opacity: CGFloat
+}
+
+/// 글자 하나: 위치와 기울기를 맡는 holder 안에 크기·투명도를 맡는 glyph 층이 들어 있다.
+/// glyph 층 안에는 아래부터 받침(켰을 때)과 글자 그림이 겹쳐 있어서, glyph에 거는 커지기·흐려지기·
+/// 터지며 사라지기 같은 움직임을 받침도 똑같이 따라간다.
 @MainActor
 final class GlyphNode {
     let holder = CALayer()
-    let glyph: CALayer
+    let glyph = CALayer()
+    private let art: CALayer
+    private let plateLayer: CALayer?
     private(set) var sprite: Sprite
     private(set) var scale: CGFloat
 
-    init(sprite: Sprite, scale: CGFloat, tilt: CGFloat) {
+    init(sprite: Sprite, scale: CGFloat, tilt: CGFloat, plate: GlyphPlate? = nil) {
         self.sprite = sprite
         self.scale = scale
-        glyph = FX.spriteLayer(sprite, scale: scale, hiddenUntilAnimated: false)
+        art = FX.spriteLayer(sprite, scale: scale, hiddenUntilAnimated: false)
+        plateLayer = plate.map(Self.makePlate)
         holder.actions = FX.noActions
         holder.bounds = .zero
         holder.transform = CATransform3DMakeRotation(tilt, 0, 0, 1)
+        glyph.actions = FX.noActions
+        if let plateLayer { glyph.addSublayer(plateLayer) }
+        glyph.addSublayer(art)
+        layout()
         holder.addSublayer(glyph)
         glyph.position = .zero
     }
@@ -455,10 +477,52 @@ final class GlyphNode {
         self.scale = scale
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        glyph.contents = sprite.image
-        glyph.bounds = CGRect(origin: .zero, size: CGSize(width: sprite.size.width * scale, height: sprite.size.height * scale))
-        glyph.magnificationFilter = sprite.pixelated ? .nearest : .linear
+        art.contents = sprite.image
+        art.magnificationFilter = sprite.pixelated ? .nearest : .linear
+        layout()
         CATransaction.commit()
+    }
+
+    /// 글자 그림 크기에 맞춰 glyph 층, 글자 그림, 받침의 크기와 자리를 정한다.
+    private func layout() {
+        let size = CGSize(width: sprite.size.width * scale, height: sprite.size.height * scale)
+        glyph.bounds = CGRect(origin: .zero, size: size)
+        art.bounds = glyph.bounds
+        art.position = CGPoint(x: size.width / 2, y: size.height / 2)
+        guard let plateLayer else { return }
+        // 받침은 빛 번짐·외곽선 여백을 뺀 글자 몸통을 감싼다. 좁은 글자(i, l)도 납작한 막대가 되지 않게 최소 폭을 둔다.
+        let body = sprite.body == .zero ? sprite.size : sprite.body
+        let bodySize = CGSize(width: body.width * scale, height: body.height * scale)
+        let pad = max(6, bodySize.height * 0.24)
+        let height = bodySize.height + pad * 2
+        let width = max(bodySize.width + pad * 2, height * 0.86)
+        plateLayer.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        plateLayer.position = art.position
+        plateLayer.cornerRadius = min(width, height) * 0.3
+        plateLayer.shadowPath = CGPath(roundedRect: plateLayer.bounds, cornerWidth: plateLayer.cornerRadius,
+                                       cornerHeight: plateLayer.cornerRadius, transform: nil)
+    }
+
+    private static func makePlate(_ plate: GlyphPlate) -> CALayer {
+        let layer = CALayer()
+        layer.actions = FX.noActions
+        layer.cornerCurve = .continuous
+        let strength = max(0.2, min(1, plate.opacity))
+        switch plate.tone {
+        case .dark:
+            layer.backgroundColor = CGColor(gray: 0.06, alpha: strength)
+            layer.borderColor = CGColor(gray: 1, alpha: 0.1 * strength)
+            layer.shadowOpacity = Float(0.3 * strength)
+        case .light:
+            layer.backgroundColor = CGColor(gray: 1, alpha: min(1, strength * 1.25))
+            layer.borderColor = CGColor(gray: 0, alpha: 0.08 * strength)
+            layer.shadowOpacity = Float(0.22 * strength)
+        }
+        layer.borderWidth = 1
+        layer.shadowColor = CGColor(gray: 0, alpha: 1)
+        layer.shadowRadius = 8
+        layer.shadowOffset = CGSize(width: 0, height: -2)
+        return layer
     }
 
     /// 지운 글자: 커서 위에 툭 나타났다가 빙글 돌며 커서 속으로 빨려 들어간다.
@@ -604,7 +668,7 @@ final class ComposingGlyph {
     func appear(_ text: String) {
         let sprite = engine.style.glyph(text, tone: tone)
         let tilt = engine.style.tilts ? FX.rand(-0.1...0.1) : 0
-        let node = GlyphNode(sprite: sprite, scale: scale, tilt: tilt)
+        let node = GlyphNode(sprite: sprite, scale: scale, tilt: tilt, plate: engine.plate)
         self.node = node
         container.addSublayer(node.holder)
         let base = FX.now()

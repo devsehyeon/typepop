@@ -73,6 +73,19 @@ final class AppModel: ObservableObject {
     // MARK: 효과 세부 조정
 
     /// 조각 양 배율 (0.2 ~ 2.5)
+    /// 친 글자 뒤 받침: "none" / "dark" / "light"
+    @Published var plateTone: String {
+        didSet { defaults.set(plateTone, forKey: Keys.plate); engine.plate = Self.plate(plateTone, plateOpacity) }
+    }
+    /// 받침 진하기 (0.2 ~ 1)
+    @Published var plateOpacity: Double {
+        didSet { defaults.set(plateOpacity, forKey: Keys.plateOpacity); engine.plate = Self.plate(plateTone, plateOpacity) }
+    }
+
+    static func plate(_ tone: String, _ opacity: Double) -> GlyphPlate? {
+        GlyphPlate.Tone(rawValue: tone).map { GlyphPlate(tone: $0, opacity: CGFloat(opacity)) }
+    }
+
     @Published var amountScale: Double {
         didSet { defaults.set(amountScale, forKey: Keys.amount); engine.amountScale = CGFloat(amountScale) }
     }
@@ -230,6 +243,8 @@ final class AppModel: ObservableObject {
         static let font = "font"
         static let colorMode = "colorMode"
         static let singleColor = "singleColor"
+        static let plate = "glyphPlate"
+        static let plateOpacity = "glyphPlateOpacity"
         static let amount = "amountScale"
         static let spread = "spreadScale"
         static let hold = "holdTime"
@@ -257,6 +272,7 @@ final class AppModel: ObservableObject {
             Keys.enabled: true, Keys.combo: true, Keys.style: PopStyleID.sticker.rawValue,
             Keys.spotX: 0.5, Keys.spotY: 0.3,
             Keys.font: "", Keys.colorMode: "style", Keys.singleColor: 0xFF5A7A,
+            Keys.plate: "none", Keys.plateOpacity: 0.6,
             Keys.amount: 1.0, Keys.spread: 1.0, Keys.hold: PopEngine.Timing().hold, Keys.rise: 1.0,
             Keys.heat: true, Keys.enterFX: true, Keys.backspaceFX: true, Keys.spaceFX: true,
             Keys.menuBarCount: true, Keys.menuBarCountFull: false,
@@ -275,6 +291,8 @@ final class AppModel: ObservableObject {
         fontName = defaults.string(forKey: Keys.font) ?? ""
         colorModeID = defaults.string(forKey: Keys.colorMode) ?? "style"
         singleColor = defaults.integer(forKey: Keys.singleColor)
+        plateTone = defaults.string(forKey: Keys.plate) ?? "none"
+        plateOpacity = defaults.double(forKey: Keys.plateOpacity)
         amountScale = defaults.double(forKey: Keys.amount)
         spreadScale = defaults.double(forKey: Keys.spread)
         holdTime = defaults.double(forKey: Keys.hold)
@@ -356,6 +374,10 @@ final class AppModel: ObservableObject {
         case "hold": if let v = Double(value) { engine.timing.hold = v }
         case "rise": if let v = Double(value) { engine.riseScale = CGFloat(v) }
         case "combo": engine.showsCombo = value != "off"
+        case "plate":
+            // {set plate dark} 또는 {set plate light:0.8}
+            let parts = value.split(separator: ":")
+            engine.plate = Self.plate(String(parts.first ?? ""), parts.count > 1 ? Double(parts[1]) ?? 0.6 : 0.6)
         case "spot":
             let n = value.split(separator: ",").compactMap { Double($0) }
             if n.count == 2 { coordinator.customSpot = CGPoint(x: n[0], y: n[1]) }
@@ -374,6 +396,7 @@ final class AppModel: ObservableObject {
     private func applyEngineSettings() {
         Self.apply(effect: effectLevel, to: engine)
         engine.sizeScale = CGFloat(glyphScale)
+        engine.plate = Self.plate(plateTone, plateOpacity)
         engine.showsCombo = showsCombo
         engine.amountScale = CGFloat(amountScale)
         engine.spreadScale = CGFloat(spreadScale)
@@ -392,6 +415,7 @@ final class AppModel: ObservableObject {
         coordinator.position = .caret
         Self.apply(effect: 2, to: engine)
         engine.sizeScale = 1
+        engine.plate = nil
         engine.showsCombo = true
         engine.amountScale = 1
         engine.spreadScale = 1

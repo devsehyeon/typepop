@@ -195,6 +195,34 @@ private struct LookPage: View {
             }
 
             Section {
+                Picker("받침", selection: $model.plateTone) {
+                    Text("없음").tag("none")
+                    Text("어둡게").tag("dark")
+                    Text("밝게").tag("light")
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: model.plateTone) { SettingsPreview.pop() }
+                if model.plateTone != "none" {
+                    LabeledContent("진하기") {
+                        HStack {
+                            Slider(value: $model.plateOpacity, in: 0.2...1)
+                                .frame(width: 220)
+                                .onChange(of: model.plateOpacity) { SettingsPreview.pop() }
+                            Text("\(Int((model.plateOpacity * 100).rounded()))%")
+                                .monospacedDigit()
+                                .frame(width: 52, alignment: .trailing)
+                        }
+                    }
+                }
+            } header: {
+                Text("글자 뒤 받침")
+            } footer: {
+                Text(plateFooter)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
                 LabeledContent("글자 크기") {
                     HStack {
                         Slider(value: $model.glyphScale, in: 0.5...1.8)
@@ -252,6 +280,14 @@ private struct LookPage: View {
         let name = model.fontName.isEmpty || model.styleID == .pixel ? model.styleID.defaultFont : model.fontName
         if name.isEmpty { return .system(size: 24, weight: .heavy, design: .rounded) }
         return .custom(name, size: 24)
+    }
+
+    private var plateFooter: String {
+        switch model.plateTone {
+        case "dark": return "친 글자 뒤에 어두운 반투명 받침을 깔아요. 밝은 화면에서 글자가 또렷해져요."
+        case "light": return "친 글자 뒤에 밝은 반투명 받침을 깔아요. 어두운 화면에서 글자가 또렷해져요."
+        default: return "글자가 화면에 묻혀 잘 안 보이면 받침을 깔아 보세요. 글자와 함께 튀어 오르고 함께 사라져요."
+        }
     }
 
     private var colorFooter: String {
