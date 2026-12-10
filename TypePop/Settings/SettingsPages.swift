@@ -2,7 +2,7 @@ import AppKit
 import Charts
 import SwiftUI
 
-/// 설정 창의 탭 하나. 폭은 모두 같게 하고 높이는 내용에 맞춘다.
+/// 설정 창의 페이지 하나. 창 크기는 정해져 있고, 내용이 길면 Form이 스크롤한다.
 struct SettingsPage: View {
     let tab: SettingsTab
     @ObservedObject var model: AppModel
@@ -20,8 +20,7 @@ struct SettingsPage: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 560)
-        .fixedSize(horizontal: false, vertical: true)
+        .scrollContentBackground(.hidden)
     }
 }
 
