@@ -344,10 +344,10 @@ final class AppModel: ObservableObject {
     private var isShowcase = false
 
     /// 스크린샷용 쇼케이스에서만 쓴다. 화면에 보일 상태만 정하고 설정(UserDefaults)은 건드리지 않는다.
-    func useShowcaseState(granted: Bool, sampleLog: TypingLog?, frontAppID: String) {
+    func useShowcaseState(granted: Bool, sampleLog: TypingLog?, frontAppID: String, listening: Bool? = nil) {
         isShowcase = true
         permissions = Dictionary(uniqueKeysWithValues: Permission.allCases.map { ($0, granted) })
-        isListening = granted && enabled
+        isListening = listening ?? (granted && enabled)
         if let sampleLog { typingLog = sampleLog }
         frontApp = (frontAppID, displayName(for: frontAppID))
     }

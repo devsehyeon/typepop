@@ -105,6 +105,9 @@ private struct GeneralPage: View {
                     } label: {
                         Text(permission.title)
                     }
+                    if model.permissions[permission] != true, let hint = permission.addByHandHint {
+                        AddByHandHint(text: hint)
+                    }
                 }
                 if model.allPermissionsGranted && !model.isListening && model.enabled {
                     LabeledContent("권한을 켰다면 앱을 다시 열어 주세요") {

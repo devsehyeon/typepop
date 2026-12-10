@@ -16,9 +16,11 @@ final class OnboardingWindowController {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
-        let host = NSHostingView(rootView: OnboardingView(model: model) { [weak window] in window?.close() })
-        window.contentView = host
-        window.setContentSize(host.fittingSize)
+        // 권한을 켜면 문구와 줄이 바뀌므로, 창 크기를 내용에 맞춰 계속 따라가게 한다 (글자가 잘리지 않게).
+        let host = NSHostingController(rootView: OnboardingView(model: model) { [weak window] in window?.close() })
+        host.sizingOptions = [.preferredContentSize]
+        window.contentViewController = host
+        window.setContentSize(host.view.fittingSize)
         window.center()
     }
 
@@ -46,10 +48,11 @@ struct OnboardingView: View {
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                 Text(model.isListening
                      ? "메뉴 막대의 아이콘에서 끄고 켜거나, 세기와 앱별 끄기를 바꿀 수 있어요."
-                     : "TypePop이 동작하려면 시스템 설정에서 권한 두 개를 직접 켜 주세요.")
+                     : "시스템 설정의 아래 두 목록에서 TypePop을 직접 켜 주세요.")
                     .font(.system(size: 13))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             VStack(spacing: 10) {
                 ForEach(Array(Permission.allCases.enumerated()), id: \.element) { index, permission in
@@ -61,6 +64,7 @@ struct OnboardingView: View {
                     Text("권한을 켰는데 시작하지 않으면 다시 열어 주세요.")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Spacer()
                     Button("다시 열기") { model.relaunch() }
                 }
@@ -71,6 +75,7 @@ struct OnboardingView: View {
                 Text("누른 키는 효과를 띄우는 데만 쓰고 바로 버려요. 내용은 저장하거나 보내지 않고, 하루에 몇 번 쳤는지 숫자만 이 Mac에 남겨요.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Button(model.isListening ? "시작하기" : "나중에 할게요", action: close)
                 .keyboardShortcut(.defaultAction)
@@ -80,6 +85,27 @@ struct OnboardingView: View {
         .padding(.top, 36)
         .padding(.bottom, 24)
         .frame(width: 520)
+    }
+}
+
+/// 목록에 앱이 없을 때 + 로 직접 추가하라는 안내.
+struct AddByHandHint: View {
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "plus.square.fill")
+                .font(.system(size: 13))
+                .foregroundStyle(Color.accentColor)
+            Text(text)
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 7)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Color.accentColor.opacity(0.08)))
     }
 }
 
@@ -100,12 +126,20 @@ private struct PermissionRow: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(permission.title).font(.system(size: 13, weight: .semibold))
-                Text(permission.purpose).font(.system(size: 11)).foregroundStyle(.secondary)
-                Text("시스템 설정 › 개인정보 보호 및 보안 › \(permission.title)에서 TypePop 켜기")
+                Text(permission.purpose)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("시스템 설정 › 개인정보 보호 및 보안 › \(permission.title)")
                     .font(.system(size: 10))
                     .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !granted, let hint = permission.addByHandHint {
+                    AddByHandHint(text: hint)
+                        .padding(.top, 6)
+                }
             }
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
             if granted {
                 Text("켜짐").font(.system(size: 12, weight: .medium)).foregroundStyle(.green)
             } else {

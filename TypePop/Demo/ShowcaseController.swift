@@ -29,11 +29,19 @@ final class ShowcaseController {
         case "spot":
             SpotEditor.shared.open(model: model)
             if let window = SpotEditor.shared.window { report(window) }
-        case "onboarding":
+        case "onboarding", "onboarding-relaunch":
             let controller = OnboardingWindowController(model: model)
             controller.present()
             onboarding = controller
-            report(controller.window)
+            if kind == "onboarding-relaunch" {
+                // 창을 띄운 뒤 권한이 켜졌는데 아직 듣지 못하는 상태로 바꾼다. 줄이 늘어나도 창이 따라 커지는지 본다.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    model.useShowcaseState(granted: true, sampleLog: nil, frontAppID: "com.apple.TextEdit", listening: false)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.report(controller.window) }
+                }
+            } else {
+                report(controller.window)
+            }
         default:
             // 메뉴 막대 메뉴를 레티나 화면 가운데에 펼친다. 펼쳐 있는 동안 창 번호를 알려 준다.
             let menu = StatusMenuController.shared

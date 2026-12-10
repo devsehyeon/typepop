@@ -25,6 +25,16 @@ enum Permission: CaseIterable, Identifiable {
         }
     }
 
+    /// 앱이 목록에 스스로 올라가지 못할 때 직접 추가하는 법.
+    /// 최근 macOS는 입력 모니터링 요청을 받아도 목록에 앱을 보여 주지 않아서, 목록 아래 +로 직접 넣어야 한다.
+    /// (손쉬운 사용은 요청하면 목록에 올라온다.)
+    var addByHandHint: String? {
+        switch self {
+        case .inputMonitoring: return "목록에 TypePop이 없으면 목록 아래 + 버튼을 눌러 응용\u{00A0}프로그램에서 TypePop을 골라 주세요."
+        case .accessibility: return nil
+        }
+    }
+
     var isGranted: Bool {
         switch self {
         case .inputMonitoring: return CGPreflightListenEventAccess()
