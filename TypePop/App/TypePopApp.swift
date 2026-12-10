@@ -75,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         StatusMenuController.shared.install()
         model.startListening()
+        Updates.shared.start()
         let granted = Permission.allCases.map { "\($0.title)=\($0.isGranted)" }.joined(separator: ", ")
         appLog.info("시작: \(granted, privacy: .public), 듣는 중=\(model.isListening)")
         if !model.allPermissionsGranted {

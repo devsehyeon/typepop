@@ -640,12 +640,12 @@ private enum AboutLinks {
 
 private struct AboutPage: View {
     @ObservedObject var model: AppModel
+    @ObservedObject private var updates = Updates.shared
 
     private var version: String {
         let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? "0.1.0"
-        let build = info?["CFBundleVersion"] as? String ?? "1"
-        return "버전 \(short) (\(build))"
+        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
+        return "버전 \(short)"
     }
 
     var body: some View {
@@ -666,21 +666,32 @@ private struct AboutPage: View {
             }
 
             Section("개인정보") {
-                Label("친 내용은 저장하거나 어디로 보내지 않아요. 앱에 네트워크 코드가 없어요.", systemImage: "lock.shield")
+                Label("친 내용은 저장하거나 어디로 보내지 않아요. 인터넷에는 새 버전을 확인할 때만 연결해요.", systemImage: "lock.shield")
                 Label("오늘 친 키는 날짜별 숫자만 이 Mac에 남겨요.", systemImage: "number")
                 Label("비밀번호 칸에서는 아무것도 띄우지 않아요.", systemImage: "key")
                 Label("로그에도 키 내용을 남기지 않아요.", systemImage: "doc.text.magnifyingglass")
             }
 
             Section {
+                LabeledContent("새 버전") {
+                    if updates.showsControls {
+                        Button("업데이트 확인") { updates.checkNow() }
+                    } else {
+                        Link("릴리스 페이지 열기", destination: AboutLinks.releases)
+                    }
+                }
+                if updates.showsControls {
+                    Toggle("자동으로 확인", isOn: $updates.checksAutomatically)
+                }
                 LabeledContent("소스 코드") {
                     Link("GitHub에서 보기", destination: AboutLinks.repository)
                 }
-                LabeledContent("새 버전") {
-                    Link("릴리스 페이지 열기", destination: AboutLinks.releases)
-                }
+            } header: {
+                Text("업데이트")
             } footer: {
-                Text("새 버전은 README의 설치 명령을 다시 실행하면 받을 수 있어요. 앱이 스스로 인터넷에 연결해 업데이트를 확인하지는 않아요.")
+                Text(updates.showsControls
+                     ? "켜 두면 하루에 한 번 GitHub에서 새 버전을 확인해요. 찾으면 타자를 방해하지 않게 창을 띄우지 않고 메뉴에 알려요. 확인할 때 키 입력이나 기록은 보내지 않아요."
+                     : "직접 빌드한 앱은 스스로 업데이트하지 않아요. 새 버전은 릴리스 페이지에서 받을 수 있어요.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

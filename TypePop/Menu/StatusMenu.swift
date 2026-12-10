@@ -69,6 +69,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(header)
         menu.addItem(.separator())
 
+        if let version = Updates.shared.pendingVersion {
+            let update = action("새 버전 \(version) 설치하기…", #selector(installUpdate))
+            update.image = NSImage(systemSymbolName: "arrow.down.circle.fill", accessibilityDescription: nil)?
+                .withSymbolConfiguration(.init(paletteColors: [.controlAccentColor]))
+            menu.addItem(update)
+        }
+
         if model.enabled && !model.isListening && model.allPermissionsGranted {
             // 입력 모니터링은 켠 뒤 앱을 다시 열어야 적용된다.
             menu.addItem(action("다시 열어서 시작하기", #selector(relaunch)))
@@ -123,6 +130,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     @objc private func openPermissions() {
         SettingsWindowController.shared.show(.general)
+    }
+
+    @objc private func installUpdate() {
+        Updates.shared.checkNow()
     }
 
     @objc private func relaunch() {
