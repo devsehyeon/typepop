@@ -131,4 +131,6 @@ if [[ "$notarize" == 1 ]]; then
   latest=build/$slug.zip
   cp "$zip" "$latest"
   echo "올리기: gh release create v$version $zip $latest $feed --repo $repo --title \"TypePop $version\" --notes-file <노트>"
+  # Homebrew 설치(brew install --cask devsehyeon/tap/typepop)도 새 버전을 가리키게 tap의 cask를 고친다.
+  echo "Homebrew: devsehyeon/homebrew-tap의 Casks/typepop.rb를 version \"$version\", sha256 \"$(shasum -a 256 "$zip" | cut -d' ' -f1)\"로 바꿔 올리기"
 fi

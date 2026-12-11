@@ -1,134 +1,119 @@
-<img src="docs/images/icon.png" width="128" alt="TypePop 앱 아이콘: 주황에서 자홍으로 물드는 배경 위에 흰 T와 텍스트 커서">
+<img src="docs/images/icon.png" width="128" alt="TypePop app icon: a white T and a text cursor on an orange-to-magenta background">
 
 # TypePop
 
-**타자를 칠 때마다, 방금 친 글자가 커서 옆에서 팡.**
+**Every letter you type pops right next to your cursor. On your whole Mac.**
 
-맥 어디서든 타자를 치면 방금 친 글자가 커서 옆에서 툭 튀어나와 터지는 메뉴 막대 앱이에요. 한글은 두벌식 조합 그대로(ㅎ → 하 → 한) 커서 위에서 바뀌다가, 한 글자가 끝나면 터져요. 친 내용은 저장하지도, 어디로 보내지도 않아요.
+English · [한국어](README.ko.md)
 
-<img width="760" src="docs/images/demo.gif" alt="편집기에 '타자 칠 때마다 팡팡!'을 치자 글자마다 커서 위로 스티커 글자, 네온 글자, 도트 글자가 차례로 튀어 올라 색종이와 불꽃으로 터진다">
+TypePop is a tiny menu bar app that makes typing feel like a game. Each letter you type jumps out of the text cursor, hangs for a beat, and bursts into confetti, sparks, or pixels. It's like the "power mode" plugins for code editors, but it works in any app: your terminal, Safari, Notes, Slack.
 
-팡팡 터지는 스타일 셋(스티커, 네온, 픽셀)과 차분하고 세련된 스타일 셋(터미널, 글래스, 골드)이 있어요.
+It's free and open source, and **it never stores or sends what you type**.
 
-<img width="760" src="docs/images/calm.gif" alt="터미널 스타일에서 Enter를 치자 커서 위에 'exit 0'이 네모 커서와 함께 한 글자씩 찍히고, 이어서 유리 글자와 금박 글자가 나타났다 흩어진다">
+<img width="760" src="docs/images/en/demo.gif" alt="Typing 'The quick brown fox jumps over the lazy dog' in a text editor: every letter pops above the cursor with confetti, a '30 COMBO!' badge appears, and Enter sets off a big 'BOOM!'. Then git commit in a terminal, where green code-like letters pop above the prompt">
 
-## 설치
+## Install
 
-터미널에 이 한 줄을 붙여 넣어요.
+With [Homebrew](https://brew.sh):
+
+```bash
+brew trust --cask devsehyeon/tap/typepop
+brew install --cask devsehyeon/tap/typepop
+```
+
+(Homebrew 7 asks you to trust a third-party tap's cask once before installing it.)
+
+Or with the install script, which downloads the latest release, checks that it's signed by this project and notarized by Apple, and moves it to Applications:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/devsehyeon/typepop/main/install.sh | bash
 ```
 
-최신 버전을 내려받아 이 프로젝트의 서명과 Apple 공증을 확인하고, 응용 프로그램 폴더에 넣은 뒤 열어요. 터미널을 쓰지 않으려면 [최신 버전](https://github.com/devsehyeon/typepop/releases/latest)에서 `typepop.zip`을 내려받아 압축을 풀고, `TypePop.app`을 응용 프로그램 폴더로 옮겨 여세요.
+Or by hand: download `typepop.zip` from the [latest release](https://github.com/devsehyeon/typepop/releases/latest), unzip it, and move `TypePop.app` to Applications.
 
-macOS 14 이상에서 동작하고, Apple Silicon과 Intel Mac을 모두 지원해요.
+Requires macOS 14 or later. Runs natively on Apple Silicon and Intel. TypePop updates itself with [Sparkle](https://sparkle-project.org): it checks once a day and shows "Install Version …" in its menu instead of interrupting your typing with a window.
 
-**업데이트**: 0.2.0부터는 앱이 하루에 한 번 새 버전을 확인해요. 새 버전을 찾으면 타자를 방해하지 않게 창을 띄우지 않고, 메뉴에 "새 버전 설치하기"를 보여 줘요. 설정 › 정보의 "업데이트 확인"으로 바로 확인할 수도 있고, "자동으로 확인"을 끌 수도 있어요. 업데이트해도 켜 둔 권한과 설정은 그대로 남아요. 0.1.x를 쓰고 있다면 자동 업데이트가 없는 버전이니, 위 설치 명령을 한 번만 다시 실행해 주세요.
+### Turn on two permissions
 
-### AI 에이전트에게 설치를 맡길 때
+macOS doesn't let apps or scripts grant these for you, so you turn them on yourself in **System Settings › Privacy & Security**. The welcome window walks you through it.
 
-Claude Code나 Codex 같은 에이전트에게 이 저장소 주소를 주고 "설치해줘"라고 하면 돼요. 에이전트는 이렇게 진행하세요.
+<img width="560" src="docs/images/en/onboarding.png" alt="Welcome window: explains why Input Monitoring and Accessibility are needed, with an Open Settings button for each and a hint to add TypePop with the + button">
 
-- 소스에서 빌드하지 말고, 위의 설치 명령을 실행해요. 사용자가 직접 빌드를 원할 때만 [직접 빌드하기](#직접-빌드하기)를 따라요.
-- 설치가 끝나면 사용자에게 아래 권한 두 개를 직접 켜라고 알려 줘요. macOS가 앱이나 스크립트가 대신 켜지 못하게 막아 두었어요. 시스템 설정의 허용 버튼을 대신 누르지 마세요.
-  1. **입력 모니터링**: 시스템 설정 › 개인정보 보호 및 보안 › 입력 모니터링에서 TypePop을 켜요. 켠 뒤 앱을 다시 열어야 해요(메뉴의 "다시 열어서 시작하기").
-  2. **손쉬운 사용**: 시스템 설정 › 개인정보 보호 및 보안 › 손쉬운 사용에서 TypePop을 켜요.
-- 그다음 아무 앱에서나 타자를 쳐 보라고 알려 줘요.
+1. **Input Monitoring**, so TypePop knows which key you pressed.
+   On recent macOS, TypePop won't show up in this list on its own. Click **+** below the list, choose `TypePop` from Applications, and turn it on. Reopen TypePop afterward (its menu has "Reopen to Start").
+2. **Accessibility**, so TypePop knows where your text cursor is.
+   Without it, TypePop still works, but letters pop at the bottom center of the screen instead of next to the cursor.
 
-## 권한 켜기
+### Installing with an AI agent
 
-처음 켜면 안내 창이 떠요. 두 권한 모두 시스템 설정에서 직접 켜야 해요.
+If you ask an agent like Claude Code or Codex to install TypePop from this repository:
 
-<img width="560" src="docs/images/onboarding.png" alt="처음 실행 안내 창: 입력 모니터링과 손쉬운 사용 권한이 왜 필요한지 설명하고, 각각 시스템 설정을 여는 버튼과 목록에 없으면 + 버튼으로 추가하라는 안내가 있다">
+- Use one of the install commands above. Don't build from source unless the user asks.
+- When it's done, tell the user to turn on **Input Monitoring** and **Accessibility** for TypePop in System Settings › Privacy & Security themselves, then reopen TypePop. Don't click Allow in System Settings on the user's behalf.
 
-1. **입력 모니터링**: Apple 메뉴 › 시스템 설정 › 개인정보 보호 및 보안 › 입력 모니터링 → TypePop 켜기
-   어떤 키를 눌렀는지 알아야 글자를 띄울 수 있어요.
-   **목록에 TypePop이 없을 거예요.** 최근 macOS는 앱이 권한을 요청해도 입력 모니터링 목록에 앱을 올려 주지 않아요. 목록 아래의 **+** 버튼을 누르고(암호나 Touch ID를 물어요) 응용 프로그램에서 `TypePop`을 골라 넣은 뒤 켜 주세요. "종료 후 다시 열기"를 물으면 그렇게 해 주세요.
-2. **손쉬운 사용**: Apple 메뉴 › 시스템 설정 › 개인정보 보호 및 보안 › 손쉬운 사용 → TypePop 켜기
-   커서가 어디 있는지 알아야 그 옆에서 터뜨릴 수 있어요. 이쪽은 "설정 열기"를 누르면 목록에 TypePop이 올라와요. 혹시 없으면 같은 방법으로 + 버튼을 눌러 넣어 주세요.
+## Privacy
 
-안내 창과 설정 '일반' 탭의 "시스템 설정 열기"를 누르면 해당 화면이 바로 열려요. 켰는데도 반응이 없으면 메뉴의 "다시 열어서 시작하기"나 설정 '일반' 탭의 "다시 열기"를 눌러 주세요.
-손쉬운 사용 없이 입력 모니터링만 켜도 동작은 하지만, 커서 옆 대신 화면 아래쪽 가운데에 글자가 떠요.
+A keyboard app has to earn trust, so here is exactly what TypePop does. The code is all here to check.
 
-## 무엇을 하나요
+- **Keystrokes are used only to draw the effect, then dropped.** TypePop listens with a listen-only event tap ([`KeyboardMonitor.swift`](TypePop/Input/KeyboardMonitor.swift)); it can't change or block your keys.
+- **Nothing you type is saved or sent.** The only thing saved is one number per day for the key counter, like `2026-12-09 = 3214` ([`TypingLog.swift`](Core/TypingLog.swift)). Not which keys, not which app, not what time.
+- **Nothing pops in password fields.** When Secure Event Input is on or the focused field is a password field, TypePop shows nothing and throws away any half-composed letter ([`CaretLocator.swift`](TypePop/Input/CaretLocator.swift)).
+- **To find the cursor, TypePop asks for the position of the selection, not the text** (Accessibility API). It never reads field contents or window titles.
+- **The only network access is the update check.** Sparkle fetches `appcast.xml` from this repository's latest GitHub release once a day (or when you click "Check for Updates"). No keystrokes or history are sent. A new version installs only if both this project's Sparkle signature and Developer ID signature match. You can turn off automatic checks in Settings › About.
+- **Logs never contain keystrokes**, only events like "event tap started" and permission states.
+- In memory only, briefly: the Korean syllable being composed and up to 8 just-popped letters for the backspace effect. Cleared after 3 seconds of no typing, a click, an arrow key, or switching apps or input sources.
 
-- **글자**: 커서 옆에서 튀어 올라 잠깐 떠 있다가 터져요. 한글은 조합 중인 글자가 커서 위에 떠서 바뀌어요.
-- **Enter**: 크게 폭발하면서 "팡! / 펑! / 빵!"이 터져요. 달아오른 상태면 "콰광! / 와장창!". 차분한 스타일은 스타일마다 달라요(아래).
-- **Backspace**: 방금 지운 글자가 커서 위에 다시 떴다가 커서 속으로 빨려 들어가요. 꾹 누르면 되감기처럼 빠르게 지나가요.
-- **Space**: 커서 양옆으로 물결이 퍼져요.
-- **콤보와 열기**: 빠르게 칠수록 글자가 커지고 색이 달아오르고 조각이 늘어나요. 30, 60, 100 콤보에 배지가 뜨고, 그 뒤로는 100마다 떠요.
-- **스타일 6가지**: 설정에서 고르면 설정 창 위에서 바로 미리 터져요.
-  - 팡팡 터지게: 스티커(통통한 스티커 글자와 색종이), 네온(빛나는 간판과 불꽃), 픽셀(도트 글자가 자기 픽셀로 와르르)
-  - 차분하고 세련되게: 글자가 통통 튀지 않고 스타일에 맞게 나타나요.
-    - **터미널**: D2Coding 형광 글자에 주사선과 색 번짐. 깜빡이며 찍히고, 터질 때 지지직 어긋났다가 `0 1 { } ;` 같은 코드 조각으로 흩어져요. Enter를 치면 `✓ 빌드 성공` `exit 0` `200 OK` `LGTM` 같은 결과 한 줄이 네모 커서와 함께 한 글자씩 찍혀요(빨리 치면 `$ git push` `$ sudo !!`). 지우기는 브라운관이 꺼지듯, 스페이스는 편집기의 공백 보이기처럼 `·`이 떠요. 빨리 칠수록 초록 → 호박색 → 빨강.
-    - **글래스**: 말랑한 유리 글자(위쪽 빛 테두리, 아래쪽 굴절 그늘, 무지갯빛 가장자리). 살짝 넘치며 나타나고, 비눗방울처럼 부풀었다 사라지며 유리 구슬이 튀고 무지갯빛 고리가 퍼져요. Enter는 수면에 물방울이 떨어진 것처럼 고리가 퍼지고 구슬이 분수처럼 솟아요. 콤보는 유리 알약 배지.
-    - **골드**: 나눔명조 금박 글자. 부드럽게 떠오르고, 터지기 직전에 빛이 한 번 스친 뒤 글자 모양 그대로 금가루와 금박 조각으로 부서져 흩날려요. Enter는 금빛 실선이 양옆으로 그어지며 큰 반짝이가 빛나요. 빨리 칠수록 샴페인 골드 → 짙은 금 → 로즈골드.
-- **위치 4가지**: 커서 옆(기본), 화면 아래 가운데, 화면 오른쪽 아래, 직접. '직접'을 고르면 과녁이 그려진 작은 창이 뜨고, 그 창을 원하는 곳에 끌어다 놓으면 과녁 한가운데에서 글자가 터져요. 놓을 때마다 그 자리에서 "팡"이 한 번 미리 터져요. 고정 위치를 고르면 커서를 찾든 못 찾든 늘 같은 한 자리에서 글자만 바뀌며 터져요. 다음 글자를 치면 앞 글자가 터지고 새 글자가 그 자리에 톡 나타나요. 잠깐(0.46초) 쉬면 마지막 글자도 저절로 터져요. 자리는 지금 타자를 치고 있는 앱 창이 있는 화면을 기준으로 잡아요(Dock 위 64pt). '직접' 자리는 화면에서 차지하는 비율로 저장해서, 다른 화면에서 칠 때는 그 화면의 같은 비율 자리에서 터져요.
-  '커서 옆'은 마우스 포인터가 아니라 깜빡이는 텍스트 커서를 따라가요. 클릭하면 텍스트 커서가 그 자리로 옮겨 가서 마우스를 따라가는 것처럼 느껴질 수 있어요.
-- **효과 4단계**: 글자만 / 은은하게 / 보통 / 화끈하게. '글자만'은 조각, 폭발, Enter 글씨, 물결, 콤보 배지 없이 글자만 떴다가 살짝 커지며 사라져요. 일하면서 조용히 쓰고 싶을 때 좋아요. 나머지 세 단계는 조각 수, 퍼지는 거리, 고리·Enter 글씨 크기, 색이 함께 달라져요. 은은하게는 빨리 쳐도 차분한 색에 조각 몇 개만, 화끈하게는 처음부터 달아오른 색으로 조각이 넓게 퍼지고 Enter가 크게 터져요.
-- **글자 크기**: 0.5 ~ 1.8배. 설정의 작게·보통·크게 버튼은 0.72 / 1 / 1.35배예요. 글자와 터지는 조각이 함께 줄고 커져요.
-- **글자 뒤 받침**: 글자가 화면에 묻혀 잘 안 보이면 친 글자 뒤에 어두운(밝은 화면용) 또는 밝은(어두운 화면용) 반투명 받침을 깔아요. 진하기를 정할 수 있고, 받침은 글자와 함께 튀어 오르고 함께 사라져요.
-- **글꼴과 색**: macOS 한글 글꼴 16개 중에 고르고(배민 한나·연성·기랑해랑, 나눔 펜·붓, 궁서, 필기, 헤드라인 등), 색은 스타일 기본 / 무지개(글자마다 다른 색) / 한 가지 색(연한 색 → 진한 색) 중에 골라요.
-- **세부 조정과 키별 효과**: 조각 양, 퍼지는 거리, 떠 있는 시간, 튀어 오르는 높이를 슬라이더로 바꾸고, 달아오르기·Enter 폭발·지우기 되감기·스페이스 물결·콤보 숫자를 하나씩 끌 수 있어요.
-- **메뉴 막대 숫자**: 아이콘 옆에 오늘 친 키 수가 떠요. 9,999까지는 그대로, 그 뒤로는 1.2만 / 12만 / 1,234만 / 1.2억처럼 짧게 줄여요. 숫자는 고정폭이라 칠 때 폭이 흔들리지 않아요. 설정에서 전부 보이게 하거나 끌 수 있어요.
-- **오늘 친 키**: 메뉴 막대 아이콘 옆에 오늘 키 수가 붙고, 메뉴 맨 위에 오늘 키 수와 최근 7일 막대, 설정의 '기록'에 최근 30일 그래프와 하루 최고가 나와요. 몇 번 쳤는지 숫자만 세고, 무엇을 쳤는지는 세지도 저장하지도 않아요. 키를 한 번 누를 때마다 1타예요. 지우기, 방향키, 단축키도 한 번씩 세고, Shift·Command처럼 그것만 누른 조합 키는 세지 않아요. 자정이 지나면 새 날로 넘어가요.
-- **커서 위치를 알려 주지 않는 앱**(Chrome, 일부 Electron 앱 등)에서는 '커서 옆'이어도 그 앱 창이 있는 화면의 아래쪽 가운데에 글자를 한 줄로 늘어놓아요.
-- **비밀번호 칸에서는 아무것도 띄우지 않아요.**
+## What it does
 
-<img width="880" src="docs/images/styles.png" alt="팡팡 터지는 스타일 셋: 스티커는 통통한 글자와 색종이, 네온은 빛나는 분홍 글자와 불꽃, 픽셀은 도트 글자와 60 콤보 배지">
-<img width="880" src="docs/images/calm-styles.png" alt="차분한 스타일 셋: 터미널은 초록 형광 글자와 코드 조각, 글래스는 반투명 유리 글자와 구슬, 골드는 금박 명조 글자와 금가루">
+- **Letters** jump out of the cursor, hang for a moment, and burst.
+- **Enter** sets off a big explosion with **POP!**, **BAM!**, or **POW!** (**KABOOM!** or **BOOM!** when you're on fire).
+- **Backspace** brings the deleted letter back above the cursor and sucks it into the cursor. Hold it down and it rewinds fast.
+- **Space** sends a ripple out on both sides of the cursor.
+- **Combo and heat**: the faster you type, the bigger the letters, the hotter the colors, and the more particles. Badges pop at 30, 60, and 100, then every 100.
+- **6 styles**, previewed right over the Settings window when you pick one.
+  - Loud & bouncy: **Sticker** (chunky letters and confetti), **Neon** (glowing sign letters and sparks), **Pixel** (dot letters that crumble into their pixels)
+  - Calm & polished: **Terminal** (phosphor-green D2Coding letters that glitch into code fragments; Enter types out a result line like `✓ build passed`, `exit 0`, `200 OK`, or `LGTM`, and `$ git push` when you're fast), **Glass** (squishy glass letters that pop into droplets with an iridescent ring), **Gold** (gold-leaf serif letters that crumble into drifting gold dust)
+- **4 positions**: next to the cursor (default), bottom center of the screen, bottom right, or a custom spot you drag a little target window to. In a fixed spot, letters swap in one place, which is great for screen sharing and recording.
+- **4 effect levels**: Letters only (no particles, good for quiet work), Subtle, Normal, Wild. Plus sliders for particle amount, spread, hang time, and rise height, and switches for each key's effect.
+- **Size, backing, font, color**: letter size from 0.5× to 1.8×, a dark or light translucent backing behind letters for busy screens, 16 fonts that macOS provides, and style colors, rainbow, or a single color.
+- **Key counter**: today's key count sits next to the menu bar icon (shortened to 12.3K / 1.2M past 9,999), with the last 7 days in the menu and 30 days in Settings.
+- **Per-app off switch**: turn TypePop off in apps you present or share your screen with.
+- **Korean input, composed live**: with the Korean 2-Set keyboard, the syllable morphs above the cursor as you type (ㅎ → 하 → 한) and pops when it's complete.
+- **English or Korean UI**, following your system language.
 
-## 조작
+<img width="880" src="docs/images/en/styles.png" alt="The six styles: Sticker, Neon, Pixel, Terminal, Glass, and Gold">
 
-### 메뉴
+## Menu and Settings
 
-메뉴 막대의 T 아이콘(옆에 오늘 친 키 수)을 누르면 간단한 메뉴가 나와요.
+Click the T in the menu bar (next to today's count):
 
-<img width="420" src="docs/images/menu.png" alt="메뉴: 맨 위에 오늘 친 키 3,214타와 최근 7일 막대, 그 아래 TypePop 켜기, 텍스트 편집기에서 끄기, 설정, 종료">
+<img width="420" src="docs/images/en/menu.png" alt="Menu: today's key count with a 7-day bar chart, then Enable TypePop, Turn Off in TextEdit, Settings, and Quit TypePop">
 
-- 오늘 친 키: 오늘 키 수, 최근 7일 합계와 막대. 누르면 설정의 '기록'이 열려요.
-- 권한을 켜 주세요…: 권한이 없을 때만 나와요. 누르면 설정의 '일반'(권한 상태)이 열려요.
-- TypePop 켜기: 전체 켜기/끄기 (꺼지면 아이콘과 숫자가 흐려져요)
-- (지금 쓰는 앱)에서 끄기
-- 설정…(⌘,): 아래 설정 창을 열어요.
-- TypePop 종료(⌘Q)
+Settings looks like System Settings: pick a page in the sidebar (searchable), and long pages scroll inside the window.
 
-### 설정 창
+<img width="640" src="docs/images/en/settings-look.png" alt="Settings, Appearance page: style cards for Sticker, Neon, Pixel, Terminal, Glass, and Gold, then font and color">
 
-메뉴의 "설정…"으로 열어요. 시스템 설정처럼 왼쪽 사이드바에서 페이지를 고르고(검색할 수 있어요), 페이지가 길면 창 안에서 스크롤해요. 도구 막대의 화살표로 뒤로·앞으로 가고, ⌘W로 닫아요. 값을 바꾸면 설정 창 위에서 한 번 미리 터져요. 스크린샷: [docs/images/settings/](docs/images/settings/)
-
-<img width="640" src="docs/images/settings/look.png" alt="설정의 모양 페이지: 왼쪽 사이드바에 검색, TypePop 상태, 일반·모양·효과·위치·앱·기록·정보 페이지가 있고, 오른쪽에 팡팡 터지게(스티커, 네온, 픽셀)와 차분하고 세련되게(터미널, 글래스, 골드) 스타일 카드, 글꼴, 색, 글자 크기">
-
-| 페이지 | 들어 있는 것 |
+| Page | What's there |
 | --- | --- |
-| 일반 | 켜기, 로그인할 때 열기, 메뉴 막대에 오늘 친 키 수 보이기, 숫자 표시(줄여서 1.2만 / 전부 12,345)와 미리 보기, 권한 상태와 시스템 설정 열기 |
-| 모양 | 스타일, 글꼴(스타일 기본 + macOS 한글 글꼴 16개), 색(스타일 기본 / 무지개 / 한 가지 색: 견본 8색과 색 고르기), 글자 뒤 받침(없음 / 어둡게 / 밝게, 진하기), 글자 크기(0.5 ~ 1.8배 슬라이더, 작게·보통·크게 버튼) |
-| 효과 | 효과 단계, 세부 조정(조각 양, 퍼지는 거리, 떠 있는 시간, 튀어 오르는 높이, 기본값으로), 키별 효과(빠르게 칠수록 달아오르기, Enter 폭발, 지우기 되감기, 스페이스 물결, 콤보 숫자) |
-| 위치 | 위치 4가지(설명 포함), 직접 정한 자리의 화면 비율과 자리 옮기기, 모니터가 여러 대일 때 띄울 화면(치고 있는 앱 창이 있는 화면 / 주 화면) |
-| 앱 | 꺼 둔 앱 목록(아이콘, 번들 ID, 빼기), 앱 추가…(응용 프로그램 폴더에서 고르기), 실행 중인 앱에서 고르기 |
-| 기록 | 오늘 / 최근 7일 / 최근 30일 / 하루 최고, 친 날 하루 평균, 최근 30일 막대그래프, 키 수 세기 켜기·끄기, 보관 기간(30 ~ 365일), 기록 모두 지우기 |
-| 정보 | 버전, 개인정보 약속, 업데이트 확인과 자동으로 확인, GitHub 링크, 처음 안내 다시 보기 |
+| General | Enable, open at login, today's key count in the menu bar (short 12.3K or full 12,345) with a preview, permission status |
+| Appearance | Style, font, color (style default / rainbow / single color), backing behind letters, letter size |
+| Effects | Effect level, fine-tuning sliders, per-key effects (heat, Enter, Backspace, Space, combo counter) |
+| Position | Where letters pop, custom spot, which display to use with multiple displays |
+| Apps | Apps where TypePop stays off |
+| History | Today, last 7 and 30 days, best day, a 30-day chart, how long to keep history, clear all |
+| About | Version, privacy, updates, GitHub, welcome guide |
 
-글꼴은 픽셀을 뺀 모든 스타일에 적용돼요. 픽셀은 도트로 깎기 좋은 굵은 고딕을 그대로 써요. 고른 글꼴이 이 Mac에 없으면 macOS에서 내려받아요.
+## Limitations
 
-## 개인정보
+- Some apps don't report their text cursor position (Chrome and some Electron apps). There, letters pop in a line at the bottom center of the screen.
+- Live composition is for Korean 2-Set keyboards. With other input methods (like Japanese or Chinese), you'll see the Latin keys you press.
+- TypePop uses the Accessibility API, so it can't be sandboxed for the Mac App Store.
 
-- **키 입력 내용은 저장하지도, 어디로 보내지도 않아요.** 소스가 모두 공개돼 있으니 직접 확인할 수 있어요.
-- 앱이 인터넷에 연결하는 건 새 버전을 확인할 때뿐이에요. [Sparkle](https://sparkle-project.org)이 하루에 한 번(또는 "업데이트 확인"을 누를 때) GitHub에서 최신 릴리스의 `appcast.xml`을 받아 와요. 이때 키 입력이나 기록은 보내지 않아요. 받은 새 버전은 이 프로젝트의 Sparkle 서명과 Developer ID 서명이 모두 맞아야만 설치돼요. 설정 › 정보에서 "자동으로 확인"을 끄면 누를 때만 확인해요.
-- '오늘 친 키'를 위해 저장하는 건 날짜별 숫자 하나뿐이에요(예: `2026-12-09 = 3214`). 어떤 키였는지, 어느 앱이었는지, 몇 시였는지는 담지 않아요. 비밀번호 칸에서 친 키와 꾹 눌러 반복되는 키는 세지 않고, 꺼 둔 앱이나 전체를 껐을 때도 세지 않아요. 보관 기간(기본 60일)이 지난 날은 지우고, 설정의 '기록'에서 언제든 모두 지울 수 있어요. 이 Mac의 앱 설정 파일에만 있어요.
-- 로그에는 키 내용을 남기지 않아요. 남는 건 "이벤트 탭 시작/멈춤", 권한 상태 같은 동작 기록뿐이에요.
-- 메모리에만 잠깐 들고 있는 것: 조합 중인 한글 한 글자, 지우기 효과용으로 방금 터진 글자 최대 8개. 3초 동안 입력이 없거나, 마우스를 누르거나, 방향키 같은 이동 키를 누르거나, 앱이나 입력기를 바꾸면 바로 비워요.
-- 비밀번호 칸(Secure Event Input이 켜졌거나 칸의 종류가 비밀번호일 때)에서는 아무것도 띄우지 않고 조합 중이던 글자도 버려요.
-- Command·Control과 함께 누른 키는 단축키라서 글자로 치지 않아요.
-- 손쉬운 사용 권한이 없을 때는 어느 화면에 띄울지 고르려고 창 목록에서 맨 앞 창의 위치와 크기만 읽어요. 창 제목이나 내용은 읽지 않아요.
-- 스타일 기본 글꼴(배달의민족 주아·도현, D2Coding, 나눔명조)이 아직 없는 Mac이면 macOS가 Apple 서버에서 내려받아요. 앱이 직접 연결하는 게 아니라 macOS의 글꼴 내려받기 기능이에요.
-- 설정 '정보'의 GitHub 링크는 누를 때만 브라우저로 열려요.
-- 설정에 저장하는 건 설정 창의 값들(켜짐, 스타일, 글꼴, 색, 글자 뒤 받침, 글자 크기, 효과 단계와 세부 조정, 키별 효과, 위치와 '직접' 자리의 화면 비율, 띄울 화면, 메뉴 막대 숫자, 키 수 세기와 보관 기간), 꺼 둔 앱의 번들 ID, 그리고 위의 날짜별 키 수뿐이에요.
+Found an app where it misbehaves? Please [open an issue](https://github.com/devsehyeon/typepop/issues).
 
-## 직접 빌드하기
+## Build from source
 
-필요한 것: macOS 14 이상, Xcode 26 이상(앱 아이콘이 Icon Composer 문서라서 필요해요).
+You need macOS 14+ and Xcode 26+ (the app icon is an Icon Composer document).
 
 ```bash
 git clone https://github.com/devsehyeon/typepop.git
@@ -136,76 +121,26 @@ cd typepop
 scripts/dev-install.sh
 ```
 
-Release로 빌드해서 `/Applications/TypePop.app`에 넣고 실행해요. 이미 돌고 있으면 껐다가 새 버전으로 다시 켜요. 키체인에 있는 "Apple Development" 인증서로 서명하니, 다른 개발자 팀으로 빌드하려면 Xcode 프로젝트의 `DEVELOPMENT_TEAM`을 바꿔 주세요.
+This builds Release, signs it with your "Apple Development" certificate, installs it to `/Applications/TypePop.app`, and relaunches it. To build with another team, change `DEVELOPMENT_TEAM` in the Xcode project. Builds you make yourself don't update themselves (the update feed is only added to release builds).
 
-직접 빌드한 앱은 스스로 업데이트하지 않아요(업데이트 주소는 배포판에만 들어가요).
+macOS remembers permissions by bundle ID and signature. Release builds (Developer ID) and your own builds are signed differently, so switching between them means turning the permissions on again.
 
-권한은 앱의 번들 ID(`dev.devsehyeon.typepop`)와 서명으로 기억돼요. 이 스크립트는 매번 같은 인증서로 서명하고 같은 자리에 설치하기 때문에, 다시 설치해도 권한이 풀리지 않아요. 다만 배포판(Developer ID 서명)과 직접 빌드한 앱은 서명이 달라서, 서로 바꿔 설치하면 권한을 다시 켜야 해요. 빌드 폴더 안의 앱을 직접 열면 macOS가 다른 앱으로 보고 권한을 다시 물을 수 있으니 `/Applications`에 설치한 앱을 쓰세요.
-
-설치할 때마다 빌드 번호를 바꿔서(`CFBundleVersion` = 설치 시각) Spotlight와 Launchpad가 아이콘을 새로 읽어요. 빌드 결과는 `build/dd.noindex`에 두기 때문에 Spotlight에는 설치한 앱 하나만 나와요.
-
-## 개발
+## Development
 
 ```bash
 swift test
 ```
 
-한글 조합기, 콤보·열기 계산, 데모 대본 해석, 날짜별 키 수 기록, 메뉴 막대 숫자 줄이기를 확인하는 테스트 21개가 돌아요.
+Runs the tests for the Korean composer, combo and heat, the demo script parser, the daily key log, and the menu bar number format.
 
-```bash
-scripts/record-demo.sh sticker demo.mp4 15
-```
+UI strings live in [`TypePop/Localizable.xcstrings`](TypePop/Localizable.xcstrings): English keys with Korean translations. Code comments are in Korean.
 
-데모 창이 대본대로 타자를 치고, TypePop 창만 녹화해요(ScreenCaptureKit). 다른 앱 창, 바탕화면, 마우스 포인터는 찍히지 않아요. 터미널에 화면 녹화 권한이 있어야 해요.
-대본 문법: `{ko}` `{en}` 한/영, `{cps 8}` 초당 타수, `{wait 0.3}` 쉬기, `⏎` Enter, `⌫` Backspace, `{dark}` `{light}` 데모 창 배경, `{style neon}` 스타일 바꾸기, `{pos bottomRight}` 위치 바꾸기(`caret` / `bottomCenter` / `bottomRight` / `custom`), `{set spot 0.6,0.7}` '직접' 자리(화면 비율), `{set fx 0}` 효과(0 글자만 ~ 3 화끈하게), `{set size 2}` 글자 크기(0 작게 ~ 2 크게, 또는 `1.4` 같은 배율), `{set combo off}` 콤보 숫자 끄기, `{set font NanumBrush}` 글꼴(PostScript 이름, `default`), `{set color rainbow}` 색(`style` / `rainbow` / `#4D8DFF`), `{set plate dark}` 글자 뒤 받침(`none` / `dark` / `light`, 진하기는 `light:0.8`처럼), `{set heat off}` `{set enter off}` `{set space off}` `{set backspace off}` 키별 효과, `{set amount 1.5}` `{set spread 1.2}` `{set hold 0.5}` `{set rise 1.3}` 세부 조정.
-데모는 메뉴 설정과 상관없이 커서 옆·보통·보통·콤보 켬으로 시작하고, 설정이나 키 수 기록을 저장하지 않아요.
-고정 위치를 녹화하려면 데모 창이 화면 아래쪽을 덮어야 해요. 예: `scripts/record-demo.sh sticker pos.mp4 18 376,342,1136,640 '{pos bottomCenter}{ko}팡팡⏎'`
-
-| 하고 싶은 일 | 방법 |
+| Task | How |
 | --- | --- |
-| 앱 아이콘 다시 만들기 | `design/icon/make-icon.sh`. 원본 그림 `design/icon/app-icon-source.png`(1024×1024, 모서리를 깎지 않은 네모)를 Icon Composer 문서 `TypePop/AppIcon.icon`으로 감싸고, README용 `docs/images/icon.png`를 그려요. 모서리와 그림자는 macOS가 붙여요. |
-| README의 GIF 다시 만들기 | `scripts/record-demo.sh`로 녹화한 mp4를 `swift scripts/mp4-to-gif.swift <mp4> docs/images/demo.gif 760 20 0 99 0,180,1280,900`로 바꿔요. ffmpeg 없이 macOS 기본 기능만 써요. |
-| 배포판 만들기 | `scripts/release.sh`. Apple Silicon과 Intel 겸용으로 빌드해 Developer ID로 서명하고 Apple 공증을 받아 `build/typepop-<버전>.zip`과 설치 스크립트가 받는 `build/typepop.zip`을 만들어요. 앱의 Sparkle이 읽는 `build/appcast.xml`도 Sparkle 키로 서명해 만들어요. 세 파일을 같은 릴리스에 올려요. 처음 한 번 필요한 인증서, 공증 자격 증명, Sparkle 키는 스크립트 맨 위에 적어 두었어요. |
+| Record a demo | `scripts/record-demo.sh sticker demo.mp4 15` opens a demo window that types a script and records only TypePop's windows (ScreenCaptureKit). Script syntax: `{ko}` `{en}` input, `{cps 8}` speed, `{wait 0.3}`, `⏎`, `⌫`, `{style neon}`, `{pos bottomRight}`, `{set fx 0}` and more (see [README.ko.md](README.ko.md#개발)). |
+| Re-make the intro video | `design/promo/record-real.sh` records real typing in Safari, TextEdit, and Terminal (hands off the keyboard for a few minutes; `PROMO_LANG=en` for English), then `build/promo/compose` (build it with `swiftc -O -o build/promo/compose design/promo/compose.swift`) lays it out in 16:9 and 4:5. |
+| Release | `scripts/release.sh` builds a universal binary, signs it with Developer ID, notarizes it, and writes the zips and a signed Sparkle `appcast.xml`. Then update `version` and `sha256` in [devsehyeon/homebrew-tap](https://github.com/devsehyeon/homebrew-tap). |
 
-### 손맛 값
-
-바꿔 보고 싶을 때 손댈 곳이에요.
-
-| 무엇 | 어디 | 지금 값 |
-| --- | --- | --- |
-| 글자가 튀어 올라 자리 잡는 시간 | `PopEngine.Timing.rise` | 0.2초 |
-| 떠 있다가 터지기까지 | `PopEngine.Timing.hold` | 0.36초 |
-| 떠 있는 동안 더 떠오르는 거리 | `PopEngine.Timing.drift` | 7pt |
-| 지운 글자가 커서 위에 머무는 시간 | `PopEngine.Timing.rewindHold` | 0.2초 (꾹 누르면 0.08초) |
-| 커서 위로 튀어 오르는 높이 | 각 스타일의 `riseHeight` | 40pt |
-| 글자 크기 (열기 0 → 1) | 각 스타일의 `glyphScale` | 스티커 52 → 68pt, 네온 54 → 70pt, 픽셀 18px 글자를 한 칸 2.5 → 3.5pt로 |
-| 효과 단계 | `PopEngine.Punch` | 은은하게 / 보통 / 화끈하게: 조각 수 0.35 / 1 / 1.6배, 열기 ×0.3 / 그대로 / 0.5 + 0.5×열기, 글자 0.92 / 1 / 1.08배 |
-| 효과 단계별 움직임 | `PopEngine.Punch.motion` → `FX.tuning` | 조각 속도 0.6 / 1 / 1.32배, 수명 0.8 / 1 / 1.18배, 고리·별·Enter 글씨 0.68 / 1 / 1.3배 |
-| 글자 크기 | `AppModel.glyphScale` → `PopEngine.sizeScale` | 0.5 ~ 1.8배, 기본 1 (효과 한 덩어리를 커서 자리 기준으로 키움) |
-| 세부 조정 | `PopEngine.amountScale` / `spreadScale` / `timing.hold` / `riseScale` | 조각 양 0.2 ~ 2.5배, 퍼지는 거리 0.5 ~ 1.8배, 떠 있는 시간 0.15 ~ 1초, 튀어 오르는 높이 0.4 ~ 2배 |
-| 글자 뒤 받침 | `GlyphNode.layout`, `GlyphNode.makePlate` | 글자 몸통 + 사방 여백(몸통 높이의 24%, 최소 6pt), 폭은 높이의 0.86배 이상, 모서리 반지름은 짧은 변의 30%. 진하기 기본 60%(밝게는 ×1.25) |
-| 한 가지 색 | `GlyphColor.palette(base:)` | 고른 색의 채도 ×0.55 → ×1.15, 밝기 ×1.12 → ×0.9의 7단계 |
-| 메뉴 막대 숫자 | `CountFormat.compact` | 9,999 / 1.2만(소수 첫째 자리에서 버림) / 12만 / 1,234만 / 1.2억 |
-| '글자만'에서 사라지는 모습 | `PopEngine.fadeOut` | 0.22초 동안 1.14배로 커지며 흐려짐 |
-| 키 수 기록 | `TypingLog`, `AppModel.countKey` | 하루 단위, 5초 모아서 저장, 60일 보관 |
-| 콤보가 이어지는 키 간격 | `TypingRhythm.Tuning.comboGap` | 0.9초 |
-| 열기를 재는 구간 | `TypingRhythm.Tuning.window` | 최근 1.5초 |
-| 달아오르기 시작 / 최고 | `coolRate` / `hotRate` | 초당 2.5타 / 10타 |
-| 콤보 배지 | `milestones`, `milestoneEvery` | 30, 60, 100, 그 뒤 100마다 |
-| 고정 위치의 한 점 | `FallbackLine.fixedPoint` | 화면(Dock 제외) 아래 64pt. 아래 가운데는 화면 가운데, 오른쪽 아래는 오른쪽 끝에서 154pt 안쪽. 직접은 저장한 비율(처음엔 가로 0.5, 세로 0.3) |
-| '직접' 자리를 옮기는 창 | `SpotEditor` | 과녁 한가운데 = 글자 한가운데. 놓고 0.3초 뒤 미리 터짐 |
-| 고정 위치에서 글자가 저절로 터지기까지 | `TypingCoordinator.armHeldRelease` | `Timing.hold` + 0.1초 = 0.46초 |
-| 커서를 모를 때 한 줄 자리 ('커서 옆') | `FallbackLine` | 화면 아래 64pt, 글자 간격 34pt, 가운데에서 좌우 260pt 안, 1.6초 쉬면 처음 자리로 |
-| 커서 찾기 제한 시간 | `CaretLocator` | 접근성 응답 0.06초, 응답 없는 앱은 1.5초 동안 건너뜀 |
-| 화면마다 동시에 남기는 효과 | `PopEngine.makeContainer` | 90개 |
-
-## 한계
-
-- 한글은 두벌식(macOS 기본 두벌식, 구름 두벌식)만 조합해서 보여 줘요. 다른 한글 자판이나 일본어·중국어 입력기에서는 영문 자판 글자가 떠요.
-- 스타일 기본 글꼴(배달의민족 주아·도현, D2Coding, 나눔명조)은 macOS가 필요할 때 내려받는 시스템 글꼴이에요. 아직 받지 않은 Mac이면 처음 켤 때 자동으로 받고, 받기 전까지는 시스템 글꼴로 그려요.
-- 커서 위치를 알려 주지 않는 앱(Chrome, 일부 Electron 앱 등)에서는 화면 아래쪽 가운데에 떠요. Chrome과 VS Code에서는 아직 확인하지 못했어요. 다른 앱에서 이상하게 동작하면 [이슈](https://github.com/devsehyeon/typepop/issues)로 알려 주세요.
-- 손쉬운 사용 API를 쓰기 때문에 샌드박스가 필요한 Mac App Store에는 올릴 수 없어요.
-
-## 라이선스
+## License
 
 [MIT](LICENSE)

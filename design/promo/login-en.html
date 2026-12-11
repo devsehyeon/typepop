@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sign in (example)</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; background: #f2f2f5; margin: 0;
+         height: 100vh; display: flex; align-items: center; justify-content: center; }
+  form { background: #fff; padding: 40px 44px 44px; border-radius: 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, .08); width: 360px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p { color: #888; margin: 0 0 22px; font-size: 15px; }
+  label { display: block; font-size: 15px; color: #555; margin: 16px 0 6px; }
+  input { width: 100%; box-sizing: border-box; font-size: 22px; padding: 12px 14px; border: 1px solid #d2d2d7; border-radius: 12px; outline: none; }
+  input:focus { border-color: #ff5a3c; box-shadow: 0 0 0 3px rgba(255, 90, 60, .15); }
+  button { margin-top: 26px; width: 100%; font-size: 18px; padding: 13px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; }
+</style>
+<form onsubmit="return false">
+  <h1>Sign in</h1>
+  <p>Example page for the TypePop intro video.</p>
+  <label for="u">Username</label>
+  <input id="u" autocomplete="off" autofocus>
+  <label for="p">Password</label>
+  <input id="p" type="password" autocomplete="off">
+  <button>Sign in</button>
+</form>
+<script>
+  // 녹화가 끝나면 Esc로 칸을 비운다. Password가 남아 있으면 페이지를 떠날 때 Safari가 '암호 저장' 창을 띄워 다음 단계를 막는다.
+  addEventListener('keydown', e => { if (e.key === 'Escape') { document.forms[0].reset(); document.activeElement.blur(); } });
+</script>
+</html>
