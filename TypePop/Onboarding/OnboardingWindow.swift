@@ -44,11 +44,11 @@ struct OnboardingView: View {
                 .frame(width: 88, height: 88)
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
             VStack(spacing: 6) {
-                Text(model.isListening ? "준비 끝! 아무 데서나 타자를 쳐 보세요" : "타자 칠 때마다 글자가 팡!")
+                Text(model.isListening ? "All set! Start typing anywhere" : "Every letter you type goes pop!")
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                 Text(model.isListening
-                     ? "메뉴 막대의 아이콘에서 끄고 켜거나, 세기와 앱별 끄기를 바꿀 수 있어요."
-                     : "시스템 설정의 아래 두 목록에서 TypePop을 직접 켜 주세요.")
+                     ? "Use the menu bar icon to turn it on or off, or to change counting and per-app settings."
+                     : "Turn on TypePop yourself in the two System Settings lists below.")
                     .font(.system(size: 13))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -61,23 +61,23 @@ struct OnboardingView: View {
             }
             if model.allPermissionsGranted && !model.isListening {
                 HStack {
-                    Text("권한을 켰는데 시작하지 않으면 다시 열어 주세요.")
+                    Text("If it doesn’t start after you turn on permissions, reopen it.")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button("다시 열기") { model.relaunch() }
+                    Button("Reopen") { model.relaunch() }
                 }
                 .padding(.horizontal, 4)
             }
             HStack(spacing: 6) {
                 Image(systemName: "lock.shield.fill").foregroundStyle(.green)
-                Text("누른 키는 효과를 띄우는 데만 쓰고 바로 버려요. 내용은 저장하거나 보내지 않고, 하루에 몇 번 쳤는지 숫자만 이 Mac에 남겨요.")
+                Text("Keys you press are used only to draw the effect, then thrown away. Nothing you type is stored or sent. Only a daily count stays on this Mac.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Button(model.isListening ? "시작하기" : "나중에 할게요", action: close)
+            Button(model.isListening ? "Get Started" : "Later", action: close)
                 .keyboardShortcut(.defaultAction)
                 .controlSize(.large)
         }
@@ -130,7 +130,7 @@ private struct PermissionRow: View {
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("시스템 설정 › 개인정보 보호 및 보안 › \(permission.title)")
+                Text("System Settings › Privacy & Security › \(permission.title)")
                     .font(.system(size: 10))
                     .foregroundStyle(.tertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -141,9 +141,9 @@ private struct PermissionRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if granted {
-                Text("켜짐").font(.system(size: 12, weight: .medium)).foregroundStyle(.green)
+                Text("On").font(.system(size: 12, weight: .medium)).foregroundStyle(.green)
             } else {
-                Button("설정 열기") {
+                Button("Open Settings") {
                     permission.request()
                     permission.openSettings()
                 }

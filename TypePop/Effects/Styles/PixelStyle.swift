@@ -216,7 +216,7 @@ final class PixelStyle: StyleKit, PopStyle {
 
     func enter(at point: CGPoint, ctx: FXContext) {
         let tone = rampTone(heat: max(ctx.heat, 0.5))
-        let words = ctx.heat > 0.7 ? ["콰광!", "와장창!"] : ["팡!", "펑!", "빵!"]
+        let words = ctx.heat > 0.7 ? AppLanguage.bigWords : AppLanguage.smallWords
         let sprite = renderPixel(words.randomElement()!, color: color(tone), fontSize: pixelFont)
         let scale: CGFloat = ctx.heat > 0.5 ? 5 : 4.5
         let hold: CFTimeInterval = 0.5
@@ -293,7 +293,7 @@ final class PixelStyle: StyleKit, PopStyle {
 
     func milestone(_ combo: Int, at point: CGPoint, ctx: FXContext) {
         let tone = 3
-        let sprite = renderPixel("\(combo) 콤보!", color: color(tone), fontSize: 14)
+        let sprite = renderPixel(String(localized: "\(combo) COMBO!"), color: color(tone), fontSize: 14)
         let hold: CFTimeInterval = 0.8
         let (node, top) = popWord(sprite, at: point, rise: 20, scale: 3.5, hold: hold, tilt: 0, ctx: ctx)
         let blink = FX.steps("opacity", [1, 0.4, 1, 0.4, 1, 0])

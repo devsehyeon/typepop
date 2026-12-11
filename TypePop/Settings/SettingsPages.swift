@@ -62,20 +62,20 @@ private struct GeneralPage: View {
         Form {
             Section {
                 Toggle(isOn: $model.enabled) {
-                    Text("TypePop 켜기")
-                    Text("끄면 메뉴 막대 아이콘이 흐려지고 아무것도 띄우지 않아요.")
+                    Text("Enable TypePop")
+                    Text("When it's off, the menu bar icon dims and nothing pops.")
                 }
-                Toggle("로그인할 때 열기", isOn: $model.launchAtLogin)
+                Toggle("Open at login", isOn: $model.launchAtLogin)
             }
 
             Section {
-                Toggle("오늘 친 키 수 보이기", isOn: $model.showsMenuBarCount)
-                Picker("숫자 표시", selection: $model.menuBarCountFull) {
-                    Text("줄여서 (1.2만)").tag(false)
-                    Text("전부 (12,345)").tag(true)
+                Toggle("Show today's key count", isOn: $model.showsMenuBarCount)
+                Picker("Number format", selection: $model.menuBarCountFull) {
+                    Text("Short (12.3K)").tag(false)
+                    Text("Full (12,345)").tag(true)
                 }
                 .disabled(!model.showsMenuBarCount)
-                LabeledContent("미리 보기") {
+                LabeledContent("Preview") {
                     Image(nsImage: MenuBarIcon.image(enabled: true, count: model.menuBarCountText))
                         .renderingMode(.template)
                         .foregroundStyle(.primary)
@@ -84,19 +84,19 @@ private struct GeneralPage: View {
                         .background(RoundedRectangle(cornerRadius: 5).fill(Color.primary.opacity(0.06)))
                 }
             } header: {
-                Text("메뉴 막대")
+                Text("Menu Bar")
             } footer: {
-                Text("9,999타까지는 그대로, 만 타가 넘으면 1.2만처럼 줄여서 메뉴 막대 자리를 덜 차지해요. 키 수 세기를 끄면 숫자도 사라져요.")
+                Text("Up to 9,999 the full number shows. Past that it shortens to something like 12.3K to save menu bar space. Turning off key counting hides the number too.")
             }
 
             Section {
                 ForEach(Permission.allCases) { permission in
                     LabeledContent {
                         if model.permissions[permission] == true {
-                            Label("켜짐", systemImage: "checkmark.circle.fill")
+                            Label("On", systemImage: "checkmark.circle.fill")
                                 .foregroundStyle(.green)
                         } else {
-                            Button("시스템 설정 열기") {
+                            Button("Open System Settings") {
                                 permission.request()
                                 permission.openSettings()
                             }
@@ -109,14 +109,14 @@ private struct GeneralPage: View {
                     }
                 }
                 if model.allPermissionsGranted && !model.isListening && model.enabled {
-                    LabeledContent("권한을 켰다면 앱을 다시 열어 주세요") {
-                        Button("다시 열기") { model.relaunch() }
+                    LabeledContent("If you just turned on permissions, reopen the app") {
+                        Button("Reopen") { model.relaunch() }
                     }
                 }
             } header: {
-                Text("권한")
+                Text("Permissions")
             } footer: {
-                Text("시스템 설정 › 개인정보 보호 및 보안에서 직접 켜요. 입력 모니터링은 켠 뒤 앱을 다시 열어야 적용돼요.")
+                Text("Turn these on yourself in System Settings › Privacy & Security. Input Monitoring takes effect after you reopen the app.")
             }
         }
     }
@@ -127,50 +127,51 @@ private struct GeneralPage: View {
 private struct LookPage: View {
     @ObservedObject var model: AppModel
 
+    private static let sizes: [(LocalizedStringKey, Double)] = [("Small", 0.72), ("Medium", 1.0), ("Large", 1.35)]
     private static let swatches: [Int] = [0xFF5A7A, 0xFF8A3D, 0xFFC93C, 0x5BC85B, 0x22C3A6, 0x4D8DFF, 0x9D5CFF, 0x2B2D42]
 
     var body: some View {
         Form {
             Section {
-                styleRow("팡팡 터지게", PopStyleID.allCases.filter { !$0.isCalm })
-                styleRow("차분하고 세련되게", PopStyleID.allCases.filter(\.isCalm))
+                styleRow("Loud & bouncy", PopStyleID.allCases.filter { !$0.isCalm })
+                styleRow("Calm & polished", PopStyleID.allCases.filter(\.isCalm))
             } header: {
-                Text("스타일")
+                Text("Style")
             } footer: {
                 Text(styleFooter)
             }
 
             Section {
-                Picker("글꼴", selection: $model.fontName) {
+                Picker("Font", selection: $model.fontName) {
                     ForEach(FontCatalog.all) { choice in
                         Text(choice.title).tag(choice.id)
                     }
                 }
                 .disabled(model.styleID == .pixel)
                 .onChange(of: model.fontName) { SettingsPreview.pop() }
-                LabeledContent("견본") {
-                    Text("팡! 한글 타자")
+                LabeledContent("Sample") {
+                    Text("Pop! Type away")
                         .font(previewFont)
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Text("글꼴")
+                Text("Font")
             } footer: {
                 Text(model.styleID == .pixel
-                     ? "픽셀 스타일은 도트로 깎기 좋은 굵은 고딕을 그대로 써요. 글꼴은 픽셀을 뺀 스타일에 적용돼요."
-                     : "macOS가 무료로 주는 한글 글꼴이에요. 이 Mac에 없는 글꼴은 고를 때 내려받아요.")
+                     ? "Pixel keeps its own bold gothic that pixelates cleanly. Fonts apply to every style except Pixel."
+                     : "Free fonts that macOS provides, mostly Korean typefaces with Latin letters. Fonts missing on this Mac download when you pick them.")
             }
 
             Section {
-                Picker("색", selection: $model.colorModeID) {
-                    Text("스타일 기본").tag("style")
-                    Text("무지개").tag("rainbow")
-                    Text("한 가지 색").tag("single")
+                Picker("Color", selection: $model.colorModeID) {
+                    Text("Style default").tag("style")
+                    Text("Rainbow").tag("rainbow")
+                    Text("Single color").tag("single")
                 }
                 .pickerStyle(.segmented)
                 .onChange(of: model.colorModeID) { SettingsPreview.pop() }
                 if model.colorModeID == "single" {
-                    LabeledContent("고르기") {
+                    LabeledContent("Pick") {
                         HStack(spacing: 6) {
                             ForEach(Self.swatches, id: \.self) { hex in
                                 Button {
@@ -191,21 +192,21 @@ private struct LookPage: View {
                     }
                 }
             } header: {
-                Text("색")
+                Text("Color")
             } footer: {
                 Text(colorFooter)
             }
 
             Section {
-                Picker("받침", selection: $model.plateTone) {
-                    Text("없음").tag("none")
-                    Text("어둡게").tag("dark")
-                    Text("밝게").tag("light")
+                Picker("Backing", selection: $model.plateTone) {
+                    Text("None").tag("none")
+                    Text("Dark").tag("dark")
+                    Text("Light").tag("light")
                 }
                 .pickerStyle(.segmented)
                 .onChange(of: model.plateTone) { SettingsPreview.pop() }
                 if model.plateTone != "none" {
-                    LabeledContent("진하기") {
+                    LabeledContent("Opacity") {
                         HStack {
                             Slider(value: $model.plateOpacity, in: 0.2...1)
                                 .frame(width: 220)
@@ -217,7 +218,7 @@ private struct LookPage: View {
                     }
                 }
             } header: {
-                Text("글자 뒤 받침")
+                Text("Backing Behind Letters")
             } footer: {
                 Text(plateFooter)
                     .font(.caption)
@@ -225,31 +226,31 @@ private struct LookPage: View {
             }
 
             Section {
-                LabeledContent("글자 크기") {
+                LabeledContent("Letter size") {
                     HStack {
                         Slider(value: $model.glyphScale, in: 0.5...1.8)
                             .frame(width: 220)
                             .onChange(of: model.glyphScale) { SettingsPreview.pop() }
-                        Text(String(format: "%.2f배", model.glyphScale))
+                        Text("\(model.glyphScale, specifier: "%.2f")×")
                             .monospacedDigit()
                             .frame(width: 52, alignment: .trailing)
                     }
                 }
                 HStack {
-                    ForEach([("작게", 0.72), ("보통", 1.0), ("크게", 1.35)], id: \.0) { item in
+                    ForEach(Self.sizes, id: \.1) { item in
                         Button(item.0) { model.glyphScale = item.1 }
                             .controlSize(.small)
                     }
                     Spacer()
-                    Button("미리 터뜨려 보기") { SettingsPreview.pop() }
+                    Button("Preview Pop") { SettingsPreview.pop() }
                 }
             } header: {
-                Text("크기")
+                Text("Size")
             }
         }
     }
 
-    private func styleRow(_ title: String, _ ids: [PopStyleID]) -> some View {
+    private func styleRow(_ title: LocalizedStringKey, _ ids: [PopStyleID]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.caption)
@@ -269,12 +270,12 @@ private struct LookPage: View {
 
     private var styleFooter: String {
         switch model.styleID {
-        case .sticker: return "통통한 스티커 글자가 색종이와 별로 터져요."
-        case .neon: return "빛나는 간판 글자가 유리 조각과 불꽃으로 흩어져요."
-        case .pixel: return "도트 글자가 자기 픽셀로 와르르 무너져요."
-        case .terminal: return "형광 모니터 글자가 지지직 어긋났다가 코드 조각으로 흩어져요. Enter를 치면 결과 한 줄이 찍혀요."
-        case .glass: return "말랑한 유리 글자가 물방울 구슬로 튀고, 무지갯빛 고리가 퍼져요."
-        case .gold: return "금박 명조 글자에 빛이 한 번 스치고, 금가루로 부서져 흩날려요."
+        case .sticker: return String(localized: "Chunky sticker letters burst into confetti and stars.")
+        case .neon: return String(localized: "Glowing sign letters scatter into glass shards and sparks.")
+        case .pixel: return String(localized: "Dot letters crumble into their own pixels.")
+        case .terminal: return String(localized: "Phosphor-screen letters glitch, then scatter into code fragments. Press Enter to print a result line.")
+        case .glass: return String(localized: "Squishy glass letters bounce off as droplets, and an iridescent ring spreads out.")
+        case .gold: return String(localized: "Gold-leaf serif letters catch a glint, then crumble into drifting gold dust.")
         }
     }
 
@@ -286,17 +287,17 @@ private struct LookPage: View {
 
     private var plateFooter: String {
         switch model.plateTone {
-        case "dark": return "친 글자 뒤에 어두운 반투명 받침을 깔아요. 밝은 화면에서 글자가 또렷해져요."
-        case "light": return "친 글자 뒤에 밝은 반투명 받침을 깔아요. 어두운 화면에서 글자가 또렷해져요."
-        default: return "글자가 화면에 묻혀 잘 안 보이면 받침을 깔아 보세요. 글자와 함께 튀어 오르고 함께 사라져요."
+        case "dark": return String(localized: "Puts a dark translucent backing behind each letter, so letters stay crisp on light screens.")
+        case "light": return String(localized: "Puts a light translucent backing behind each letter, so letters stay crisp on dark screens.")
+        default: return String(localized: "If letters get lost against the screen, try a backing. It pops up and fades with each letter.")
         }
     }
 
     private var colorFooter: String {
         switch model.colorModeID {
-        case "rainbow": return "글자마다 스타일의 색 중 하나를 골라요."
-        case "single": return "고른 색의 연한 색부터 진한 색까지 써요. 빨리 칠수록 진해져요."
-        default: return "스타일이 정한 색이에요. 빨리 칠수록 차가운 색에서 뜨거운 색으로 달아올라요."
+        case "rainbow": return String(localized: "Each letter picks one of the style's colors.")
+        case "single": return String(localized: "Uses shades of your color, from light to deep. The faster you type, the deeper it gets.")
+        default: return String(localized: "The style's own colors. The faster you type, the more they heat up from cool to hot.")
         }
     }
 
@@ -322,11 +323,11 @@ private struct EffectsPage: View {
     var body: some View {
         Form {
             Section {
-                Picker("효과 단계", selection: $model.effectLevel) {
-                    Text("글자만").tag(0)
-                    Text("은은하게").tag(1)
-                    Text("보통").tag(2)
-                    Text("화끈하게").tag(3)
+                Picker("Effect level", selection: $model.effectLevel) {
+                    Text("Letters only").tag(0)
+                    Text("Subtle").tag(1)
+                    Text("Normal").tag(2)
+                    Text("Wild").tag(3)
                 }
                 .pickerStyle(.segmented)
                 .onChange(of: model.effectLevel) { SettingsPreview.pop() }
@@ -335,57 +336,58 @@ private struct EffectsPage: View {
             }
 
             Section {
-                fineSlider("조각 양", value: $model.amountScale, range: 0.2...2.5, format: "%.1f배")
+                fineSlider("Particle amount", value: $model.amountScale, range: 0.2...2.5) { Text("\($0, specifier: "%.1f")×") }
                     .disabled(lettersOnly)
-                fineSlider("퍼지는 거리", value: $model.spreadScale, range: 0.5...1.8, format: "%.1f배")
+                fineSlider("Spread", value: $model.spreadScale, range: 0.5...1.8) { Text("\($0, specifier: "%.1f")×") }
                     .disabled(lettersOnly)
-                fineSlider("떠 있는 시간", value: $model.holdTime, range: 0.15...1.0, format: "%.2f초")
-                fineSlider("튀어 오르는 높이", value: $model.riseScale, range: 0.4...2.0, format: "%.1f배")
+                fineSlider("Hang time", value: $model.holdTime, range: 0.15...1.0) { Text("\($0, specifier: "%.2f")s") }
+                fineSlider("Rise height", value: $model.riseScale, range: 0.4...2.0) { Text("\($0, specifier: "%.1f")×") }
                 HStack {
                     Spacer()
-                    Button("기본값으로") {
+                    Button("Reset to Defaults") {
                         model.resetFineTuning()
                         SettingsPreview.pop()
                     }
                 }
             } header: {
-                Text("세부 조정")
+                Text("Fine-Tuning")
             } footer: {
-                Text("효과 단계 위에 곱해져요. 떠 있는 시간은 글자가 터지기 전에 머무는 시간이에요. 고정 위치에서는 이만큼 쉬면 마지막 글자가 저절로 터져요.")
+                Text("These multiply on top of the effect level. Hang time is how long a letter lingers before it bursts. In a fixed spot, pausing this long pops the last letter on its own.")
             }
 
             Section {
                 Toggle(isOn: $model.heatEnabled) {
-                    Text("빠르게 칠수록 달아오르기")
-                    Text("빨리 칠수록 글자가 커지고 색이 뜨거워지고 조각이 늘어나요.")
+                    Text("Heat up as you type faster")
+                    Text("The faster you type, the bigger the letters, the hotter the colors, and the more particles.")
                 }
                 .onChange(of: model.heatEnabled) { SettingsPreview.pop() }
-                Toggle("Enter: 크게 폭발하며 \"팡!\"", isOn: $model.enterEnabled)
+                Toggle("Enter: a big \"POP!\" explosion", isOn: $model.enterEnabled)
                     .disabled(lettersOnly)
                     .onChange(of: model.enterEnabled) { if model.enterEnabled { SettingsPreview.pop(.enter) } }
-                Toggle("지우기: 지운 글자가 커서로 빨려 들어가기", isOn: $model.backspaceEnabled)
-                Toggle("스페이스: 커서 양옆으로 물결", isOn: $model.spaceEnabled)
+                Toggle("Delete: erased letters get sucked into the cursor", isOn: $model.backspaceEnabled)
+                Toggle("Space: a ripple on both sides of the cursor", isOn: $model.spaceEnabled)
                     .disabled(lettersOnly)
-                Toggle("콤보 숫자 (30, 60, 100 콤보마다)", isOn: $model.showsCombo)
+                Toggle("Combo counter (at 30, 60, 100)", isOn: $model.showsCombo)
                     .disabled(lettersOnly)
                     .onChange(of: model.showsCombo) { if model.showsCombo { SettingsPreview.pop(.combo) } }
             } header: {
-                Text("키별 효과")
+                Text("Per-Key Effects")
             } footer: {
                 if lettersOnly {
-                    Text("'글자만'일 때는 조각, Enter 폭발, 물결, 콤보 숫자가 나오지 않아요.")
+                    Text("In Letters only, particles, the Enter explosion, ripples, and the combo counter are off.")
                 }
             }
         }
     }
 
-    private func fineSlider(_ title: String, value: Binding<Double>, range: ClosedRange<Double>, format: String) -> some View {
+    private func fineSlider(_ title: LocalizedStringKey, value: Binding<Double>, range: ClosedRange<Double>,
+                            label: (Double) -> Text) -> some View {
         LabeledContent(title) {
             HStack {
                 Slider(value: value, in: range)
                     .frame(width: 220)
                     .onChange(of: value.wrappedValue) { SettingsPreview.pop() }
-                Text(String(format: format, value.wrappedValue))
+                label(value.wrappedValue)
                     .monospacedDigit()
                     .frame(width: 52, alignment: .trailing)
             }
@@ -394,10 +396,10 @@ private struct EffectsPage: View {
 
     private var levelFooter: String {
         switch model.effectLevel {
-        case 0: return "터지는 조각 없이 글자만 떴다가 살짝 커지며 사라져요. 일하면서 조용히 쓰기 좋아요."
-        case 1: return "조각 몇 개만 가볍게 터지고, 빨리 쳐도 색이 차분해요."
-        case 3: return "처음부터 달아오른 색으로 조각이 넓게 퍼지고, Enter가 크게 터져요."
-        default: return "칠수록 점점 달아올라요."
+        case 0: return String(localized: "Letters appear, grow a little, and fade, with no particles. Good for quiet work.")
+        case 1: return String(localized: "Just a few light particles, and colors stay calm even when you type fast.")
+        case 3: return String(localized: "Starts out hot, particles spread wide, and Enter goes off big.")
+        default: return String(localized: "Heats up the more you type.")
         }
     }
 }
@@ -409,7 +411,7 @@ private struct PositionPage: View {
 
     var body: some View {
         Form {
-            Section("글자가 터지는 자리") {
+            Section("Where Letters Pop") {
                 Picker("", selection: Binding(get: { model.position }, set: { model.choosePosition($0) })) {
                     ForEach(PopPosition.allCases) { position in
                         VStack(alignment: .leading, spacing: 2) {
@@ -422,31 +424,31 @@ private struct PositionPage: View {
                 .pickerStyle(.radioGroup)
                 .labelsHidden()
                 if model.position == .custom {
-                    LabeledContent("지금 자리") {
+                    LabeledContent("Current spot") {
                         HStack {
-                            Text("가로 \(Int((model.customSpot.x * 100).rounded()))%, 세로 \(Int((model.customSpot.y * 100).rounded()))%")
+                            Text("X \(Int((model.customSpot.x * 100).rounded()))%, Y \(Int((model.customSpot.y * 100).rounded()))%")
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
-                            Button("자리 옮기기") { SpotEditor.shared.open(model: model) }
+                            Button("Move Spot") { SpotEditor.shared.open(model: model) }
                         }
                     }
                 }
             }
 
             Section {
-                Picker("띄울 화면", selection: $model.fixedOnMainScreen) {
-                    Text("치고 있는 앱 창이 있는 화면").tag(false)
-                    Text("주 화면 (메뉴 막대가 있는 화면)").tag(true)
+                Picker("Show on", selection: $model.fixedOnMainScreen) {
+                    Text("The display with the app you're typing in").tag(false)
+                    Text("Main display (the one with the menu bar)").tag(true)
                 }
                 .disabled(model.position == .caret)
             } header: {
-                Text("모니터가 여러 대일 때")
+                Text("With Multiple Displays")
             } footer: {
-                Text("아래 가운데·오른쪽 아래·직접 정한 자리에 적용돼요. '커서 옆'은 늘 커서를 따라가요.")
+                Text("Applies to bottom center, bottom right, and custom spot. Next to cursor always follows the cursor.")
             }
 
             Section {
-                Text("'커서 옆'은 마우스 포인터가 아니라 깜빡이는 텍스트 커서를 따라가요. Chrome이나 일부 Electron 앱처럼 커서 위치를 알려 주지 않는 앱에서는 화면 아래 가운데에 한 줄로 떠요.")
+                Text("Next to cursor follows the blinking text cursor, not the mouse pointer. In apps that don't report their cursor position, like Chrome and some Electron apps, letters pop in a line at the bottom center of the screen.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -463,7 +465,7 @@ private struct AppsPage: View {
         Form {
             Section {
                 if model.excludedApps.isEmpty {
-                    Text("아직 없어요. 발표나 화면 공유에 쓰는 앱을 넣어 두면 좋아요.")
+                    Text("None yet. Add the apps you present or share your screen with.")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(model.excludedApps, id: \.self) { id in
@@ -484,17 +486,17 @@ private struct AppsPage: View {
                             Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
                         }
                         .buttonStyle(.plain)
-                        .help("다시 켜기")
+                        .help("Turn back on")
                     }
                 }
             } header: {
-                Text("이 앱에서는 끄기")
+                Text("Turn Off in These Apps")
             }
 
             Section {
                 HStack {
-                    Button("앱 추가…") { addFromPanel() }
-                    Menu("실행 중인 앱에서 고르기") {
+                    Button("Add App…") { addFromPanel() }
+                    Menu("Choose from Running Apps") {
                         ForEach(runningApps, id: \.bundleIdentifier) { app in
                             Button(app.localizedName ?? app.bundleIdentifier ?? "") {
                                 if let id = app.bundleIdentifier { model.setExcluded(id, true) }
@@ -505,7 +507,7 @@ private struct AppsPage: View {
                     Spacer()
                 }
             } footer: {
-                Text("비밀번호 칸에서는 어느 앱이든 저절로 쉬어요. 메뉴에서 지금 쓰는 앱을 바로 끌 수도 있어요.")
+                Text("TypePop rests on its own in password fields, in any app. You can also turn it off for the current app from the menu.")
             }
         }
     }
@@ -520,8 +522,8 @@ private struct AppsPage: View {
 
     private func addFromPanel() {
         let panel = NSOpenPanel()
-        panel.title = "끌 앱 고르기"
-        panel.prompt = "추가"
+        panel.title = String(localized: "Choose Apps to Turn Off")
+        panel.prompt = String(localized: "Add")
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
@@ -547,24 +549,24 @@ private struct StatsPage: View {
         Form {
             Section {
                 HStack(spacing: 10) {
-                    tile("오늘", CountFormat.full(today))
-                    tile("최근 7일", CountFormat.full(week.reduce(0) { $0 + $1.count }))
-                    tile("최근 30일", CountFormat.full(month.reduce(0) { $0 + $1.count }))
-                    tile("하루 최고", model.typingLog.best.map { CountFormat.full($0.count) } ?? "0",
+                    tile("Today", CountFormat.full(today))
+                    tile("Last 7 days", CountFormat.full(week.reduce(0) { $0 + $1.count }))
+                    tile("Last 30 days", CountFormat.full(month.reduce(0) { $0 + $1.count }))
+                    tile("Best day", model.typingLog.best.map { CountFormat.full($0.count) } ?? "0",
                          note: model.typingLog.best.map { Self.dayTitle($0.day) })
                 }
                 .padding(.vertical, 4)
             } footer: {
                 if !activeDays.isEmpty {
-                    Text("친 날 하루 평균 \(CountFormat.full(activeDays.reduce(0) { $0 + $1.count } / activeDays.count))타")
+                    Text("Average on days you typed: \(CountFormat.full(activeDays.reduce(0) { $0 + $1.count } / activeDays.count)) keys")
                 }
             }
 
-            Section("최근 30일") {
+            Section("Last 30 days") {
                 Chart(month, id: \.day) { day in
                     BarMark(
-                        x: .value("날짜", day.day, unit: .day),
-                        y: .value("타", day.count)
+                        x: .value("Date", day.day, unit: .day),
+                        y: .value("Keys", day.count)
                     )
                     .foregroundStyle(Calendar.current.isDateInToday(day.day) ? Color.accentColor : Color.secondary.opacity(0.45))
                     .cornerRadius(2)
@@ -581,30 +583,30 @@ private struct StatsPage: View {
 
             Section {
                 Toggle(isOn: $model.countingEnabled) {
-                    Text("키 수 세기")
-                    Text("끄면 새로 세지 않아요. 이미 센 기록은 남아 있어요.")
+                    Text("Count keys")
+                    Text("When it's off, nothing new is counted. Your existing history stays.")
                 }
-                Picker("보관 기간", selection: $model.keepDays) {
-                    ForEach(Self.keepOptions, id: \.self) { Text("\($0)일").tag($0) }
+                Picker("Keep history for", selection: $model.keepDays) {
+                    ForEach(Self.keepOptions, id: \.self) { Text("\($0) days").tag($0) }
                 }
                 HStack {
                     Spacer()
-                    Button("기록 모두 지우기…", role: .destructive) { confirmingClear = true }
+                    Button("Clear All History…", role: .destructive) { confirmingClear = true }
                 }
             } header: {
-                Text("기록")
+                Text("History")
             } footer: {
-                Text("날짜별 숫자만 이 Mac에 저장해요(예: 12월 9일 = 3,214타). 어떤 키였는지, 어느 앱이었는지, 몇 시였는지는 남기지 않아요. 비밀번호 칸과 꾹 눌러 반복되는 키는 세지 않아요.")
+                Text("Only one number per day is saved, on this Mac (for example, Dec 9 = 3,214 keys). Which keys, which app, and what time are never recorded. Password fields and held-down repeating keys aren't counted.")
             }
         }
-        .confirmationDialog("기록을 모두 지울까요?", isPresented: $confirmingClear) {
-            Button("모두 지우기", role: .destructive) { model.clearLog() }
+        .confirmationDialog("Clear all history?", isPresented: $confirmingClear) {
+            Button("Clear All", role: .destructive) { model.clearLog() }
         } message: {
-            Text("지운 기록은 되돌릴 수 없어요.")
+            Text("This can't be undone.")
         }
     }
 
-    private func tile(_ title: String, _ value: String, note: String? = nil) -> some View {
+    private func tile(_ title: LocalizedStringKey, _ value: String, note: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
@@ -613,7 +615,7 @@ private struct StatsPage: View {
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
-                Text("타").font(.caption).foregroundStyle(.secondary)
+                Text("keys").font(.caption).foregroundStyle(.secondary)
             }
             Text(note ?? " ").font(.caption2).foregroundStyle(.tertiary)
         }
@@ -622,11 +624,15 @@ private struct StatsPage: View {
         .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.04)))
     }
 
-    /// "2026-12-09" → "12월 9일"
+    /// "2026-12-09" → "12월 9일" / "Dec 9" (앱 언어를 따른다)
     static func dayTitle(_ key: String) -> String {
         let parts = key.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3 else { return key }
-        return "\(parts[1])월 \(parts[2])일"
+        guard parts.count == 3,
+              let date = Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return key }
+        let formatter = DateFormatter()
+        formatter.locale = AppLanguage.locale
+        formatter.setLocalizedDateFormatFromTemplate("MMMd")
+        return formatter.string(from: date)
     }
 }
 
@@ -644,7 +650,7 @@ private struct AboutPage: View {
     private var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
-        return "버전 \(short)"
+        return String(localized: "Version \(short)")
     }
 
     var body: some View {
@@ -656,7 +662,7 @@ private struct AboutPage: View {
                         .frame(width: 64, height: 64)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("TypePop").font(.title2.bold())
-                        Text("타자를 칠 때마다 방금 친 글자가 팡 터지는 메뉴 막대 앱")
+                        Text("A menu bar app that pops every letter you type")
                             .foregroundStyle(.secondary)
                         Text(version).font(.caption).foregroundStyle(.tertiary)
                     }
@@ -664,40 +670,40 @@ private struct AboutPage: View {
                 .padding(.vertical, 6)
             }
 
-            Section("개인정보") {
-                Label("친 내용은 저장하거나 어디로 보내지 않아요. 인터넷에는 새 버전을 확인할 때만 연결해요.", systemImage: "lock.shield")
-                Label("오늘 친 키는 날짜별 숫자만 이 Mac에 남겨요.", systemImage: "number")
-                Label("비밀번호 칸에서는 아무것도 띄우지 않아요.", systemImage: "key")
-                Label("로그에도 키 내용을 남기지 않아요.", systemImage: "doc.text.magnifyingglass")
+            Section("Privacy") {
+                Label("What you type is never stored or sent anywhere. TypePop goes online only to check for new versions.", systemImage: "lock.shield")
+                Label("Only a daily key count is kept, on this Mac.", systemImage: "number")
+                Label("Nothing pops in password fields.", systemImage: "key")
+                Label("Keystrokes never go into logs either.", systemImage: "doc.text.magnifyingglass")
             }
 
             Section {
-                LabeledContent("새 버전") {
+                LabeledContent("New version") {
                     if updates.showsControls {
-                        Button("업데이트 확인") { updates.checkNow() }
+                        Button("Check for Updates") { updates.checkNow() }
                     } else {
-                        Link("릴리스 페이지 열기", destination: AboutLinks.releases)
+                        Link("Open Releases Page", destination: AboutLinks.releases)
                     }
                 }
                 if updates.showsControls {
-                    Toggle("자동으로 확인", isOn: $updates.checksAutomatically)
+                    Toggle("Check automatically", isOn: $updates.checksAutomatically)
                 }
-                LabeledContent("소스 코드") {
-                    Link("GitHub에서 보기", destination: AboutLinks.repository)
+                LabeledContent("Source code") {
+                    Link("View on GitHub", destination: AboutLinks.repository)
                 }
             } header: {
-                Text("업데이트")
+                Text("Updates")
             } footer: {
                 Text(updates.showsControls
-                     ? "켜 두면 하루에 한 번 GitHub에서 새 버전을 확인해요. 찾으면 타자를 방해하지 않게 창을 띄우지 않고 메뉴에 알려요. 확인할 때 키 입력이나 기록은 보내지 않아요."
-                     : "직접 빌드한 앱은 스스로 업데이트하지 않아요. 새 버전은 릴리스 페이지에서 받을 수 있어요.")
+                     ? "When on, TypePop checks GitHub for a new version once a day. If it finds one, it tells you in the menu instead of opening a window that would interrupt your typing. No keystrokes or history are sent when checking."
+                     : "Apps you build yourself don't update on their own. Get new versions from the Releases page.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             Section {
                 HStack {
-                    Button("처음 안내 다시 보기") {
+                    Button("Show Welcome Guide Again") {
                         (NSApp.delegate as? AppDelegate)?.showOnboarding()
                     }
                     Spacer()

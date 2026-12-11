@@ -137,7 +137,7 @@ final class AppModel: ObservableObject {
     var menuBarCountText: String? {
         guard showsMenuBarCount, countingEnabled else { return nil }
         let n = typingLog.count(on: Date())
-        return menuBarCountFull ? CountFormat.full(n) : CountFormat.compact(n)
+        return menuBarCountFull ? CountFormat.full(n) : CountFormat.compact(n, korean: AppLanguage.isKorean)
     }
 
     // MARK: 기록
@@ -572,7 +572,7 @@ final class AppModel: ObservableObject {
     func styleThumbnail(_ id: PopStyleID) -> NSImage {
         if let cached = thumbnails[id] { return cached }
         let style = configure(Self.makeStyle(id))
-        let sprite = style.glyph("팡", tone: id.thumbnailTone)
+        let sprite = style.glyph(AppLanguage.sampleLetter, tone: id.thumbnailTone)
         let target: CGFloat = 40
         let scale = target / max(sprite.size.width, sprite.size.height)
         let size = NSSize(width: sprite.size.width * scale, height: sprite.size.height * scale)

@@ -34,12 +34,12 @@ enum PopStyleID: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .sticker: return "스티커"
-        case .neon: return "네온"
-        case .pixel: return "픽셀"
-        case .terminal: return "터미널"
-        case .glass: return "글래스"
-        case .gold: return "골드"
+        case .sticker: return String(localized: "Sticker")
+        case .neon: return String(localized: "Neon")
+        case .pixel: return String(localized: "Pixel")
+        case .terminal: return String(localized: "Terminal")
+        case .glass: return String(localized: "Glass")
+        case .gold: return String(localized: "Gold")
         }
     }
 
@@ -354,7 +354,7 @@ final class PopEngine {
     func preview(at point: CGPoint) {
         let anchor = CaretAnchor(rect: CGRect(x: point.x, y: point.y, width: 0, height: 20), isFallback: false)
         if lettersOnly {
-            popLetter("팡", anchor: anchor, heat: 0.6)
+            popLetter(AppLanguage.sampleLetter, anchor: anchor, heat: 0.6)
         } else {
             enter(anchor: anchor, heat: 0.6)
         }
@@ -364,8 +364,9 @@ final class PopEngine {
     func previewInPlace(center: CGPoint) {
         let base = CGPoint(x: center.x, y: center.y - glyphLift)
         let anchor = CaretAnchor(rect: CGRect(x: base.x, y: base.y, width: 0, height: 20), isFallback: true)
-        guard let glyph = beginComposing("팡", anchor: anchor, heat: 0.6, inPlace: true) else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + timing.hold) { glyph.commit("팡", heat: 0.6) }
+        let letter = AppLanguage.sampleLetter
+        guard let glyph = beginComposing(letter, anchor: anchor, heat: 0.6, inPlace: true) else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + timing.hold) { glyph.commit(letter, heat: 0.6) }
     }
 
     /// 글자만 모드: 터지지 않고 살짝 커지며 사라진다.

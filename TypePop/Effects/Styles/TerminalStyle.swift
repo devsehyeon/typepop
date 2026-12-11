@@ -215,8 +215,8 @@ final class TerminalStyle: StyleKit, PopStyle {
     func enter(at point: CGPoint, ctx: FXContext) {
         let hot = ctx.heat > 0.7
         let lines = hot
-            ? ["✓ 배포 완료", "$ git push", "$ sudo !!", "$ rm -rf node_modules", "ship it"]
-            : ["✓ 빌드 성공", "exit 0", "200 OK", "LGTM", "✓ 테스트 통과", "0 warnings"]
+            ? [String(localized: "✓ deployed"), "$ git push", "$ sudo !!", "$ rm -rf node_modules", "ship it"]
+            : [String(localized: "✓ build passed"), "exit 0", "200 OK", "LGTM", String(localized: "✓ tests passed"), "0 warnings"]
         let tone = hot ? 4 : rampTone(heat: ctx.heat * 0.4, spread: 1)
         typeLine(lines.randomElement()!, tone: tone, at: point.offset(-14, 86), size: refSize * 0.5, ctx: ctx, hold: 0.55)
 
@@ -306,7 +306,7 @@ final class TerminalStyle: StyleKit, PopStyle {
 
     /// 진행 막대가 찍히며 차오른다: [██████████] 100 콤보
     func milestone(_ combo: Int, at point: CGPoint, ctx: FXContext) {
-        let text = "[\(String(repeating: "█", count: 8))] \(combo) 콤보"
+        let text = "[\(String(repeating: "█", count: 8))] " + String(localized: "\(combo) combo")
         let size = refSize * 0.36
         let (sprite, _) = renderTerm(text, color: color(4), size: size)
         typeLine(text, tone: 4, at: point.offset(-sprite.size.width / 2, 0), size: size, ctx: ctx, hold: 0.6, perChar: 0.026)

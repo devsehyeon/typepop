@@ -34,6 +34,6 @@ struct StyleCard: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
-        .accessibilityLabel("\(title) 스타일")
+        .accessibilityLabel("\(title) style")
     }
 }

@@ -13,15 +13,15 @@ enum Permission: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .inputMonitoring: return "입력 모니터링"
-        case .accessibility: return "손쉬운 사용"
+        case .inputMonitoring: return String(localized: "Input Monitoring")
+        case .accessibility: return String(localized: "Accessibility")
         }
     }
 
     var purpose: String {
         switch self {
-        case .inputMonitoring: return "어떤 키를 눌렀는지 알아야 글자를 띄울 수 있어요."
-        case .accessibility: return "커서가 어디 있는지 알아야 그 옆에서 터뜨릴 수 있어요."
+        case .inputMonitoring: return String(localized: "TypePop needs to know which key you pressed to show the letter.")
+        case .accessibility: return String(localized: "TypePop needs to know where the cursor is to pop letters next to it.")
         }
     }
 
@@ -30,7 +30,7 @@ enum Permission: CaseIterable, Identifiable {
     /// (손쉬운 사용은 요청하면 목록에 올라온다.)
     var addByHandHint: String? {
         switch self {
-        case .inputMonitoring: return "목록에 TypePop이 없으면 목록 아래 + 버튼을 눌러 응용\u{00A0}프로그램에서 TypePop을 골라 주세요."
+        case .inputMonitoring: return String(localized: "If TypePop isn’t in the list, click the + button below it and choose TypePop from Applications.")
         case .accessibility: return nil
         }
     }

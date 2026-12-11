@@ -286,7 +286,7 @@ final class StickerStyle: StyleKit, PopStyle {
     // MARK: 특수 키
 
     func enter(at point: CGPoint, ctx: FXContext) {
-        let words = ctx.heat > 0.7 ? ["콰광!", "와장창!"] : ["팡!", "펑!", "빵!"]
+        let words = ctx.heat > 0.7 ? AppLanguage.bigWords : AppLanguage.smallWords
         let tone = rampTone(heat: max(ctx.heat, 0.5))
         let sprite = renderSticker(words.randomElement()!, color: color(tone), size: refSize)
         let scale = (0.95 + ctx.heat * 0.25) * (0.75 + 0.25 * ctx.intensity)
@@ -370,7 +370,7 @@ final class StickerStyle: StyleKit, PopStyle {
 
     func milestone(_ combo: Int, at point: CGPoint, ctx: FXContext) {
         let tone = palette.count - 2
-        let sprite = renderSticker("\(combo) 콤보!", color: color(tone), size: refSize * 0.75)
+        let sprite = renderSticker(String(localized: "\(combo) COMBO!"), color: color(tone), size: refSize * 0.75)
         let hold: CFTimeInterval = 0.8
         let (node, top) = popWord(sprite, at: point, rise: 26, scale: 1, hold: hold, tilt: FX.rand(-0.08...0.08), ctx: ctx)
         var late = ctx

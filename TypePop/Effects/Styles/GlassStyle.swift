@@ -308,7 +308,7 @@ final class GlassStyle: StyleKit, PopStyle {
     func milestone(_ combo: Int, at point: CGPoint, ctx: FXContext) {
         let tone = 3
         let font = NSFont.systemFont(ofSize: 22, weight: .heavy)
-        let text = NSAttributedString(string: "\(combo) 콤보", attributes: [
+        let text = NSAttributedString(string: String(localized: "\(combo) COMBO"), attributes: [
             .font: font, .foregroundColor: NSColor.white,
         ])
         let line = CTLineCreateWithAttributedString(text)

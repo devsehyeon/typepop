@@ -117,10 +117,10 @@ private struct SpotEditorView: View {
             .frame(width: 80, height: 80)
             .overlay(WindowDragArea())
             .padding(.top, 14)
-            Text("끌어서 글자가 터질 자리에 놓아요")
+            Text("Drag me to where letters should pop")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
-            Button("완료", action: onDone)
+            Button("Done", action: onDone)
                 .keyboardShortcut(.defaultAction)
                 .controlSize(.small)
         }

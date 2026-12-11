@@ -99,7 +99,7 @@
 				};
 			};
 			buildConfigurationList = 7A0000000000000000000E02 /* Build configuration list for PBXProject "TypePop" */;
-			developmentRegion = ko;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				ko,
@@ -206,12 +206,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = TypePop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "친 내용은 저장하거나 보내지 않아요.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "What you type is never stored or sent.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.devsehyeon.typepop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -236,12 +236,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = TypePop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "친 내용은 저장하거나 보내지 않아요.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "What you type is never stored or sent.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.devsehyeon.typepop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

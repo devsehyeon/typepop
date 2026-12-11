@@ -1,14 +1,22 @@
 import Foundation
 
-/// 메뉴 막대에 띄울 키 수. 줄여서 쓰면 1억 타 전까지 여섯 글자를 넘지 않는다.
+/// 메뉴 막대에 띄울 키 수. 줄여서 쓰면 여섯 글자를 넘지 않는다 (한국어는 1억 타 전까지).
 public enum CountFormat {
-    /// 1,234 / 1.2만 / 12만 / 1,234만 / 1.2억
-    public static func compact(_ n: Int) -> String {
+    /// 한국어: 1,234 / 1.2만 / 12만 / 1,234만 / 1.2억
+    /// 영어: 1,234 / 12.3K / 123K / 1.2M / 123M / 1.2B
+    public static func compact(_ n: Int, korean: Bool = true) -> String {
         let n = max(0, n)
         if n < 10_000 { return full(n) }
-        if n < 100_000 { return trimmed(Double(n) / 10_000) + "만" }
-        if n < 100_000_000 { return full(n / 10_000) + "만" }
-        return trimmed(Double(n) / 100_000_000) + "억"
+        if korean {
+            if n < 100_000 { return trimmed(Double(n) / 10_000) + "만" }
+            if n < 100_000_000 { return full(n / 10_000) + "만" }
+            return trimmed(Double(n) / 100_000_000) + "억"
+        }
+        if n < 100_000 { return trimmed(Double(n) / 1_000) + "K" }
+        if n < 1_000_000 { return full(n / 1_000) + "K" }
+        if n < 100_000_000 { return trimmed(Double(n) / 1_000_000) + "M" }
+        if n < 1_000_000_000 { return full(n / 1_000_000) + "M" }
+        return trimmed(Double(n) / 1_000_000_000) + "B"
     }
 
     /// 12,345

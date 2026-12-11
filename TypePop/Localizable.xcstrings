@@ -1,0 +1,2212 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%.1f×" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f배"
+          }
+        }
+      }
+    },
+    "%.2fs" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.2f초"
+          }
+        }
+      }
+    },
+    "%.2f×" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.2f배"
+          }
+        }
+      }
+    },
+    "%@ style" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 스타일"
+          }
+        }
+      }
+    },
+    "%lld COMBO" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 콤보"
+          }
+        }
+      }
+    },
+    "%lld COMBO!" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 콤보!"
+          }
+        }
+      }
+    },
+    "%lld combo" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 콤보"
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "shouldTranslate" : false
+    },
+    "A menu bar app that pops every letter you type" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타자를 칠 때마다 방금 친 글자가 팡 터지는 메뉴 막대 앱"
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정보"
+          }
+        }
+      }
+    },
+    "Accessibility" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손쉬운 사용"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가"
+          }
+        }
+      }
+    },
+    "Add App…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 추가…"
+          }
+        }
+      }
+    },
+    "All set! Start typing anywhere" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비 끝! 아무 데서나 타자를 쳐 보세요"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모양"
+          }
+        }
+      }
+    },
+    "Apple SD Gothic Neo" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "애플 SD 산돌고딕 Neo"
+          }
+        }
+      }
+    },
+    "Applies to bottom center, bottom right, and custom spot. Next to cursor always follows the cursor." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 가운데·오른쪽 아래·직접 정한 자리에 적용돼요. '커서 옆'은 늘 커서를 따라가요."
+          }
+        }
+      }
+    },
+    "Apps" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱"
+          }
+        }
+      }
+    },
+    "Apps you build yourself don't update on their own. Get new versions from the Releases page." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 빌드한 앱은 스스로 업데이트하지 않아요. 새 버전은 릴리스 페이지에서 받을 수 있어요."
+          }
+        }
+      }
+    },
+    "Average on days you typed: %@ keys" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친 날 하루 평균 %@타"
+          }
+        }
+      }
+    },
+    "BM Dohyeon" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 도현"
+          }
+        }
+      }
+    },
+    "BM Hanna 11yrs Old" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 한나 11살"
+          }
+        }
+      }
+    },
+    "BM Hanna Air" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 한나 Air"
+          }
+        }
+      }
+    },
+    "BM Hanna Pro" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 한나 Pro"
+          }
+        }
+      }
+    },
+    "BM Jua" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 주아"
+          }
+        }
+      }
+    },
+    "BM Kirang Haerang" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 기랑해랑"
+          }
+        }
+      }
+    },
+    "BM Yeonsung" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배민 연성"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤로"
+          }
+        }
+      }
+    },
+    "Backing" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "받침"
+          }
+        }
+      }
+    },
+    "Backing Behind Letters" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자 뒤 받침"
+          }
+        }
+      }
+    },
+    "Best day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 최고"
+          }
+        }
+      }
+    },
+    "Bottom center" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 가운데"
+          }
+        }
+      }
+    },
+    "Bottom center of screen" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화면 아래 가운데"
+          }
+        }
+      }
+    },
+    "Bottom right" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오른쪽 아래"
+          }
+        }
+      }
+    },
+    "Bottom right of screen" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화면 오른쪽 아래"
+          }
+        }
+      }
+    },
+    "Calm & polished" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "차분하고 세련되게"
+          }
+        }
+      }
+    },
+    "Check automatically" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동으로 확인"
+          }
+        }
+      }
+    },
+    "Check for Updates" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 확인"
+          }
+        }
+      }
+    },
+    "Choose Apps to Turn Off" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끌 앱 고르기"
+          }
+        }
+      }
+    },
+    "Choose from Running Apps" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실행 중인 앱에서 고르기"
+          }
+        }
+      }
+    },
+    "Chunky sticker letters burst into confetti and stars." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "통통한 스티커 글자가 색종이와 별로 터져요."
+          }
+        }
+      }
+    },
+    "Clear All" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 지우기"
+          }
+        }
+      }
+    },
+    "Clear All History…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 모두 지우기…"
+          }
+        }
+      }
+    },
+    "Clear all history?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 모두 지울까요?"
+          }
+        }
+      }
+    },
+    "Click to see history" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눌러서 기록 보기"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "색"
+          }
+        }
+      }
+    },
+    "Combo counter (at 30, 60, 100)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "콤보 숫자 (30, 60, 100 콤보마다)"
+          }
+        }
+      }
+    },
+    "Count keys" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 수 세기"
+          }
+        }
+      }
+    },
+    "Current spot" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 자리"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접"
+          }
+        }
+      }
+    },
+    "Custom spot" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 정한 자리"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어둡게"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜"
+          }
+        }
+      }
+    },
+    "Delete: erased letters get sucked into the cursor" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지우기: 지운 글자가 커서로 빨려 들어가기"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
+    },
+    "Dot letters crumble into their own pixels." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도트 글자가 자기 픽셀로 와르르 무너져요."
+          }
+        }
+      }
+    },
+    "Drag me to where letters should pop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끌어서 글자가 터질 자리에 놓아요"
+          }
+        }
+      }
+    },
+    "Each letter picks one of the style's colors." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자마다 스타일의 색 중 하나를 골라요."
+          }
+        }
+      }
+    },
+    "Effect level" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "효과 단계"
+          }
+        }
+      }
+    },
+    "Effects" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "효과"
+          }
+        }
+      }
+    },
+    "Enable TypePop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TypePop 켜기"
+          }
+        }
+      }
+    },
+    "Enter: a big \"POP!\" explosion" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter: 크게 폭발하며 \"팡!\""
+          }
+        }
+      }
+    },
+    "Every letter you type goes pop!" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타자 칠 때마다 글자가 팡!"
+          }
+        }
+      }
+    },
+    "Fine-Tuning" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세부 조정"
+          }
+        }
+      }
+    },
+    "Font" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글꼴"
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞으로"
+          }
+        }
+      }
+    },
+    "Free fonts that macOS provides, mostly Korean typefaces with Latin letters. Fonts missing on this Mac download when you pick them." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS가 무료로 주는 한글 글꼴이에요. 이 Mac에 없는 글꼴은 고를 때 내려받아요."
+          }
+        }
+      }
+    },
+    "Full (12,345)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전부 (12,345)"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일반"
+          }
+        }
+      }
+    },
+    "Get Started" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작하기"
+          }
+        }
+      }
+    },
+    "Glass" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글래스"
+          }
+        }
+      }
+    },
+    "Glowing sign letters scatter into glass shards and sparks." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빛나는 간판 글자가 유리 조각과 불꽃으로 흩어져요."
+          }
+        }
+      }
+    },
+    "Gold" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "골드"
+          }
+        }
+      }
+    },
+    "Gold-leaf serif letters catch a glint, then crumble into drifting gold dust." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "금박 명조 글자에 빛이 한 번 스치고, 금가루로 부서져 흩날려요."
+          }
+        }
+      }
+    },
+    "GungSeo" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "궁서"
+          }
+        }
+      }
+    },
+    "Hang time" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "떠 있는 시간"
+          }
+        }
+      }
+    },
+    "HeadLineA" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "헤드라인"
+          }
+        }
+      }
+    },
+    "Heat up as you type faster" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠르게 칠수록 달아오르기"
+          }
+        }
+      }
+    },
+    "Heats up the more you type." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "칠수록 점점 달아올라요."
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록"
+          }
+        }
+      }
+    },
+    "If TypePop isn’t in the list, click the + button below it and choose TypePop from Applications." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목록에 TypePop이 없으면 목록 아래 + 버튼을 눌러 응용 프로그램에서 TypePop을 골라 주세요."
+          }
+        }
+      }
+    },
+    "If it doesn’t start after you turn on permissions, reopen it." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한을 켰는데 시작하지 않으면 다시 열어 주세요."
+          }
+        }
+      }
+    },
+    "If letters get lost against the screen, try a backing. It pops up and fades with each letter." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자가 화면에 묻혀 잘 안 보이면 받침을 깔아 보세요. 글자와 함께 튀어 오르고 함께 사라져요."
+          }
+        }
+      }
+    },
+    "If you just turned on permissions, reopen the app" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한을 켰다면 앱을 다시 열어 주세요"
+          }
+        }
+      }
+    },
+    "In Letters only, particles, the Enter explosion, ripples, and the combo counter are off." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'글자만'일 때는 조각, Enter 폭발, 물결, 콤보 숫자가 나오지 않아요."
+          }
+        }
+      }
+    },
+    "Input Monitoring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력 모니터링"
+          }
+        }
+      }
+    },
+    "Install Version %@…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 버전 %@ 설치하기…"
+          }
+        }
+      }
+    },
+    "Just a few light particles, and colors stay calm even when you type fast." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조각 몇 개만 가볍게 터지고, 빨리 쳐도 색이 차분해요."
+          }
+        }
+      }
+    },
+    "Keep history for" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관 기간"
+          }
+        }
+      }
+    },
+    "Key counting is off" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 수 세기가 꺼져 있어요"
+          }
+        }
+      }
+    },
+    "Keys" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타"
+          }
+        }
+      }
+    },
+    "Keys today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 친 키"
+          }
+        }
+      }
+    },
+    "Keys you press are used only to draw the effect, then thrown away. Nothing you type is stored or sent. Only a daily count stays on this Mac." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누른 키는 효과를 띄우는 데만 쓰고 바로 버려요. 내용은 저장하거나 보내지 않고, 하루에 몇 번 쳤는지 숫자만 이 Mac에 남겨요."
+          }
+        }
+      }
+    },
+    "Keystrokes never go into logs either." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그에도 키 내용을 남기지 않아요."
+          }
+        }
+      }
+    },
+    "Large" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크게"
+          }
+        }
+      }
+    },
+    "Last 30 days" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 30일"
+          }
+        }
+      }
+    },
+    "Last 7 days" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 7일"
+          }
+        }
+      }
+    },
+    "Last 7 days: %@ keys" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 7일 %@타"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에 할게요"
+          }
+        }
+      }
+    },
+    "Letter size" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자 크기"
+          }
+        }
+      }
+    },
+    "Letters appear, grow a little, and fade, with no particles. Good for quiet work." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "터지는 조각 없이 글자만 떴다가 살짝 커지며 사라져요. 일하면서 조용히 쓰기 좋아요."
+          }
+        }
+      }
+    },
+    "Letters only" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자만"
+          }
+        }
+      }
+    },
+    "Letters swap in one spot as they burst. Great for screen sharing and recording." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 자리에서 글자만 바뀌며 터져요. 화면 공유나 녹화할 때 좋아요."
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "밝게"
+          }
+        }
+      }
+    },
+    "Loud & bouncy" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "팡팡 터지게"
+          }
+        }
+      }
+    },
+    "Main display (the one with the menu bar)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주 화면 (메뉴 막대가 있는 화면)"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보통"
+          }
+        }
+      }
+    },
+    "Menu Bar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메뉴 막대"
+          }
+        }
+      }
+    },
+    "Move Spot" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자리 옮기기"
+          }
+        }
+      }
+    },
+    "Nanum Brush Script" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나눔 붓"
+          }
+        }
+      }
+    },
+    "Nanum Gothic ExtraBold" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나눔고딕 아주 굵게"
+          }
+        }
+      }
+    },
+    "Nanum Myeongjo ExtraBold" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나눔명조 아주 굵게"
+          }
+        }
+      }
+    },
+    "Nanum Pen Script" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나눔 펜"
+          }
+        }
+      }
+    },
+    "Navigation" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "탐색"
+          }
+        }
+      }
+    },
+    "Neon" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네온"
+          }
+        }
+      }
+    },
+    "New version" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 버전"
+          }
+        }
+      }
+    },
+    "Next to cursor" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커서 옆"
+          }
+        }
+      }
+    },
+    "Next to cursor follows the blinking text cursor, not the mouse pointer. In apps that don't report their cursor position, like Chrome and some Electron apps, letters pop in a line at the bottom center of the screen." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'커서 옆'은 마우스 포인터가 아니라 깜빡이는 텍스트 커서를 따라가요. Chrome이나 일부 Electron 앱처럼 커서 위치를 알려 주지 않는 앱에서는 화면 아래 가운데에 한 줄로 떠요."
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "없음"
+          }
+        }
+      }
+    },
+    "None yet. Add the apps you present or share your screen with." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 없어요. 발표나 화면 공유에 쓰는 앱을 넣어 두면 좋아요."
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보통"
+          }
+        }
+      }
+    },
+    "Nothing pops in password fields." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비밀번호 칸에서는 아무것도 띄우지 않아요."
+          }
+        }
+      }
+    },
+    "Number format" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "숫자 표시"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜짐"
+          }
+        }
+      }
+    },
+    "On · %@ keys today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜짐 · 오늘 %@타"
+          }
+        }
+      }
+    },
+    "Only a daily key count is kept, on this Mac." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 친 키는 날짜별 숫자만 이 Mac에 남겨요."
+          }
+        }
+      }
+    },
+    "Only one number per day is saved, on this Mac (for example, Dec 9 = 3,214 keys). Which keys, which app, and what time are never recorded. Password fields and held-down repeating keys aren't counted." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜별 숫자만 이 Mac에 저장해요(예: 12월 9일 = 3,214타). 어떤 키였는지, 어느 앱이었는지, 몇 시였는지는 남기지 않아요. 비밀번호 칸과 꾹 눌러 반복되는 키는 세지 않아요."
+          }
+        }
+      }
+    },
+    "Opacity" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진하기"
+          }
+        }
+      }
+    },
+    "Open Releases Page" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "릴리스 페이지 열기"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정 열기"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인할 때 열기"
+          }
+        }
+      }
+    },
+    "Particle amount" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조각 양"
+          }
+        }
+      }
+    },
+    "Per-Key Effects" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키별 효과"
+          }
+        }
+      }
+    },
+    "Permissions" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한"
+          }
+        }
+      }
+    },
+    "Phosphor-screen letters glitch, then scatter into code fragments. Press Enter to print a result line." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "형광 모니터 글자가 지지직 어긋났다가 코드 조각으로 흩어져요. Enter를 치면 결과 한 줄이 찍혀요."
+          }
+        }
+      }
+    },
+    "Pick" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고르기"
+          }
+        }
+      }
+    },
+    "PilGi" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필기"
+          }
+        }
+      }
+    },
+    "Pixel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "픽셀"
+          }
+        }
+      }
+    },
+    "Pixel keeps its own bold gothic that pixelates cleanly. Fonts apply to every style except Pixel." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "픽셀 스타일은 도트로 깎기 좋은 굵은 고딕을 그대로 써요. 글꼴은 픽셀을 뺀 스타일에 적용돼요."
+          }
+        }
+      }
+    },
+    "Pop! Type away" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "팡! 한글 타자"
+          }
+        }
+      }
+    },
+    "Pops quietly in the bottom-right corner." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오른쪽 아래 구석에서 조용히 터져요."
+          }
+        }
+      }
+    },
+    "Pops up and bursts right above the blinking text cursor." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "깜빡이는 텍스트 커서 바로 위에서 튀어 올라 터져요."
+          }
+        }
+      }
+    },
+    "Pops wherever you drag the little target window." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작은 과녁 창을 끌어다 놓은 곳에서 터져요."
+          }
+        }
+      }
+    },
+    "Position" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리 보기"
+          }
+        }
+      }
+    },
+    "Preview Pop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리 터뜨려 보기"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인정보"
+          }
+        }
+      }
+    },
+    "Puts a dark translucent backing behind each letter, so letters stay crisp on light screens." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친 글자 뒤에 어두운 반투명 받침을 깔아요. 밝은 화면에서 글자가 또렷해져요."
+          }
+        }
+      }
+    },
+    "Puts a light translucent backing behind each letter, so letters stay crisp on dark screens." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친 글자 뒤에 밝은 반투명 받침을 깔아요. 어두운 화면에서 글자가 또렷해져요."
+          }
+        }
+      }
+    },
+    "Quit TypePop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TypePop 종료"
+          }
+        }
+      }
+    },
+    "Rainbow" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무지개"
+          }
+        }
+      }
+    },
+    "Reopen" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 열기"
+          }
+        }
+      }
+    },
+    "Reopen to Start" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 열어서 시작하기"
+          }
+        }
+      }
+    },
+    "Reset to Defaults" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본값으로"
+          }
+        }
+      }
+    },
+    "Rise height" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "튀어 오르는 높이"
+          }
+        }
+      }
+    },
+    "Sample" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "견본"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 검색"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정…"
+          }
+        }
+      }
+    },
+    "Short (12.3K)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "줄여서 (1.2만)"
+          }
+        }
+      }
+    },
+    "Show Welcome Guide Again" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음 안내 다시 보기"
+          }
+        }
+      }
+    },
+    "Show on" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띄울 화면"
+          }
+        }
+      }
+    },
+    "Show today's key count" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 친 키 수 보이기"
+          }
+        }
+      }
+    },
+    "Single color" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 가지 색"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크기"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작게"
+          }
+        }
+      }
+    },
+    "Source code" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소스 코드"
+          }
+        }
+      }
+    },
+    "Space: a ripple on both sides of the cursor" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스페이스: 커서 양옆으로 물결"
+          }
+        }
+      }
+    },
+    "Spread" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퍼지는 거리"
+          }
+        }
+      }
+    },
+    "Squishy glass letters bounce off as droplets, and an iridescent ring spreads out." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말랑한 유리 글자가 물방울 구슬로 튀고, 무지갯빛 고리가 퍼져요."
+          }
+        }
+      }
+    },
+    "Starts out hot, particles spread wide, and Enter goes off big." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음부터 달아오른 색으로 조각이 넓게 퍼지고, Enter가 크게 터져요."
+          }
+        }
+      }
+    },
+    "Sticker" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스티커"
+          }
+        }
+      }
+    },
+    "Style" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스타일"
+          }
+        }
+      }
+    },
+    "Style default" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스타일 기본"
+          }
+        }
+      }
+    },
+    "Subtle" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "은은하게"
+          }
+        }
+      }
+    },
+    "System Settings › Privacy & Security › %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정 › 개인정보 보호 및 보안 › %@"
+          }
+        }
+      }
+    },
+    "Terminal" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "터미널"
+          }
+        }
+      }
+    },
+    "The display with the app you're typing in" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "치고 있는 앱 창이 있는 화면"
+          }
+        }
+      }
+    },
+    "The faster you type, the bigger the letters, the hotter the colors, and the more particles." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빨리 칠수록 글자가 커지고 색이 뜨거워지고 조각이 늘어나요."
+          }
+        }
+      }
+    },
+    "The style's own colors. The faster you type, the more they heat up from cool to hot." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스타일이 정한 색이에요. 빨리 칠수록 차가운 색에서 뜨거운 색으로 달아올라요."
+          }
+        }
+      }
+    },
+    "These multiply on top of the effect level. Hang time is how long a letter lingers before it bursts. In a fixed spot, pausing this long pops the last letter on its own." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "효과 단계 위에 곱해져요. 떠 있는 시간은 글자가 터지기 전에 머무는 시간이에요. 고정 위치에서는 이만큼 쉬면 마지막 글자가 저절로 터져요."
+          }
+        }
+      }
+    },
+    "This can't be undone." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지운 기록은 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘"
+          }
+        }
+      }
+    },
+    "Turn Off in %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에서 끄기"
+          }
+        }
+      }
+    },
+    "Turn Off in These Apps" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 앱에서는 끄기"
+          }
+        }
+      }
+    },
+    "Turn On Permissions…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한을 켜 주세요…"
+          }
+        }
+      }
+    },
+    "Turn back on" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 켜기"
+          }
+        }
+      }
+    },
+    "Turn on TypePop yourself in the two System Settings lists below." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정의 아래 두 목록에서 TypePop을 직접 켜 주세요."
+          }
+        }
+      }
+    },
+    "Turn on permissions" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한을 켜 주세요"
+          }
+        }
+      }
+    },
+    "Turn these on yourself in System Settings › Privacy & Security. Input Monitoring takes effect after you reopen the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정 › 개인정보 보호 및 보안에서 직접 켜요. 입력 모니터링은 켠 뒤 앱을 다시 열어야 적용돼요."
+          }
+        }
+      }
+    },
+    "TypePop" : {
+      "shouldTranslate" : false
+    },
+    "TypePop needs to know where the cursor is to pop letters next to it." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커서가 어디 있는지 알아야 그 옆에서 터뜨릴 수 있어요."
+          }
+        }
+      }
+    },
+    "TypePop needs to know which key you pressed to show the letter." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 키를 눌렀는지 알아야 글자를 띄울 수 있어요."
+          }
+        }
+      }
+    },
+    "TypePop rests on its own in password fields, in any app. You can also turn it off for the current app from the menu." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비밀번호 칸에서는 어느 앱이든 저절로 쉬어요. 메뉴에서 지금 쓰는 앱을 바로 끌 수도 있어요."
+          }
+        }
+      }
+    },
+    "TypePop, %@ keys today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TypePop, 오늘 %@타"
+          }
+        }
+      }
+    },
+    "Up to 9,999 the full number shows. Past that it shortens to something like 12.3K to save menu bar space. Turning off key counting hides the number too." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9,999타까지는 그대로, 만 타가 넘으면 1.2만처럼 줄여서 메뉴 막대 자리를 덜 차지해요. 키 수 세기를 끄면 숫자도 사라져요."
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트"
+          }
+        }
+      }
+    },
+    "Use the menu bar icon to turn it on or off, or to change counting and per-app settings." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메뉴 막대의 아이콘에서 끄고 켜거나, 세기와 앱별 끄기를 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "Uses shades of your color, from light to deep. The faster you type, the deeper it gets." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 색의 연한 색부터 진한 색까지 써요. 빨리 칠수록 진해져요."
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전 %@"
+          }
+        }
+      }
+    },
+    "View on GitHub" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub에서 보기"
+          }
+        }
+      }
+    },
+    "What you type is never stored or sent anywhere. TypePop goes online only to check for new versions." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친 내용은 저장하거나 어디로 보내지 않아요. 인터넷에는 새 버전을 확인할 때만 연결해요."
+          }
+        }
+      }
+    },
+    "When it's off, nothing new is counted. Your existing history stays." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끄면 새로 세지 않아요. 이미 센 기록은 남아 있어요."
+          }
+        }
+      }
+    },
+    "When it's off, the menu bar icon dims and nothing pops." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끄면 메뉴 막대 아이콘이 흐려지고 아무것도 띄우지 않아요."
+          }
+        }
+      }
+    },
+    "When on, TypePop checks GitHub for a new version once a day. If it finds one, it tells you in the menu instead of opening a window that would interrupt your typing. No keystrokes or history are sent when checking." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜 두면 하루에 한 번 GitHub에서 새 버전을 확인해요. 찾으면 타자를 방해하지 않게 창을 띄우지 않고 메뉴에 알려요. 확인할 때 키 입력이나 기록은 보내지 않아요."
+          }
+        }
+      }
+    },
+    "Where Letters Pop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글자가 터지는 자리"
+          }
+        }
+      }
+    },
+    "Wild" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화끈하게"
+          }
+        }
+      }
+    },
+    "With Multiple Displays" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모니터가 여러 대일 때"
+          }
+        }
+      }
+    },
+    "X %lld%%, Y %lld%%" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가로 %lld%%, 세로 %lld%%"
+          }
+        }
+      }
+    },
+    "effect.words.big" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KABOOM!|BOOM!"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "콰광!|와장창!"
+          }
+        }
+      }
+    },
+    "effect.words.small" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POP!|BAM!|POW!"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "팡!|펑!|빵!"
+          }
+        }
+      }
+    },
+    "keys" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타"
+          }
+        }
+      }
+    },
+    "sample.letter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "팡"
+          }
+        }
+      }
+    },
+    "status.off" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꺼져 있어요"
+          }
+        }
+      }
+    },
+    "status.on" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜져 있어요"
+          }
+        }
+      }
+    },
+    "✓ build passed" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ 빌드 성공"
+          }
+        }
+      }
+    },
+    "✓ deployed" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ 배포 완료"
+          }
+        }
+      }
+    },
+    "✓ tests passed" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ 테스트 통과"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

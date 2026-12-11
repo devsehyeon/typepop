@@ -17,13 +17,13 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: return "일반"
-        case .look: return "모양"
-        case .effects: return "효과"
-        case .position: return "위치"
-        case .apps: return "앱"
-        case .stats: return "기록"
-        case .about: return "정보"
+        case .general: return String(localized: "General")
+        case .look: return String(localized: "Appearance")
+        case .effects: return String(localized: "Effects")
+        case .position: return String(localized: "Position")
+        case .apps: return String(localized: "Apps")
+        case .stats: return String(localized: "History")
+        case .about: return String(localized: "About")
         }
     }
 
@@ -55,13 +55,17 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     /// 사이드바 검색이 제목 말고도 찾아 주는 말
     var keywords: [String] {
         switch self {
-        case .general: return ["켜기", "끄기", "로그인", "메뉴 막대", "숫자", "권한", "입력 모니터링", "손쉬운 사용"]
-        case .look: return ["스타일", "스티커", "네온", "픽셀", "터미널", "글래스", "골드", "글꼴", "색", "무지개", "받침", "배경", "크기"]
-        case .effects: return ["효과", "단계", "조각", "거리", "시간", "높이", "Enter", "지우기", "스페이스", "콤보", "빠르게"]
-        case .position: return ["자리", "커서", "화면", "모니터", "아래", "오른쪽", "직접"]
-        case .apps: return ["앱", "끄기", "발표", "화면 공유", "제외"]
-        case .stats: return ["기록", "키 수", "통계", "보관", "지우기", "차트"]
-        case .about: return ["버전", "업데이트", "개인정보", "GitHub", "소스", "안내"]
+        case .general: return ["켜기", "끄기", "로그인", "메뉴 막대", "숫자", "권한", "입력 모니터링", "손쉬운 사용",
+                                "on", "off", "login", "menu bar", "count", "permissions", "Input Monitoring", "Accessibility"]
+        case .look: return ["스타일", "스티커", "네온", "픽셀", "터미널", "글래스", "골드", "글꼴", "색", "무지개", "받침", "배경", "크기",
+                             "style", "sticker", "neon", "pixel", "terminal", "glass", "gold", "font", "color", "rainbow", "backing", "background", "size"]
+        case .effects: return ["효과", "단계", "조각", "거리", "시간", "높이", "Enter", "지우기", "스페이스", "콤보", "빠르게",
+                                "effect", "level", "particles", "spread", "time", "height", "delete", "backspace", "space", "combo", "heat"]
+        case .position: return ["자리", "커서", "화면", "모니터", "아래", "오른쪽", "직접",
+                                 "spot", "cursor", "caret", "screen", "display", "bottom", "right", "custom"]
+        case .apps: return ["앱", "끄기", "발표", "화면 공유", "제외", "app", "off", "presentation", "screen sharing", "exclude"]
+        case .stats: return ["기록", "키 수", "통계", "보관", "지우기", "차트", "history", "keys", "stats", "keep", "clear", "chart"]
+        case .about: return ["버전", "업데이트", "개인정보", "GitHub", "소스", "안내", "version", "update", "privacy", "source", "welcome"]
         }
     }
 
@@ -242,10 +246,10 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
         // Finder처럼 두 화살표를 캡슐 하나에 담는다.
         let group = NSToolbarItemGroup(
             itemIdentifier: identifier,
-            images: [NSImage(systemSymbolName: "chevron.left", accessibilityDescription: "뒤로")!,
-                     NSImage(systemSymbolName: "chevron.right", accessibilityDescription: "앞으로")!],
-            selectionMode: .momentary, labels: ["뒤로", "앞으로"], target: self, action: #selector(navigate(_:)))
-        group.label = "탐색"
+            images: [NSImage(systemSymbolName: "chevron.left", accessibilityDescription: String(localized: "Back"))!,
+                     NSImage(systemSymbolName: "chevron.right", accessibilityDescription: String(localized: "Forward"))!],
+            selectionMode: .momentary, labels: [String(localized: "Back"), String(localized: "Forward")], target: self, action: #selector(navigate(_:)))
+        group.label = String(localized: "Navigation")
         group.isNavigational = true
         group.autovalidates = false
         group.subitems.forEach { $0.autovalidates = false }
@@ -286,7 +290,7 @@ struct SettingsSidebar: View {
             HStack(spacing: 6) {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.secondary)
-                TextField("설정 검색", text: $query)
+                TextField("Search", text: $query)
                     .textFieldStyle(.plain)
             }
             .padding(.horizontal, 10)
@@ -332,12 +336,12 @@ struct SettingsSidebar: View {
 
     /// 사이드바 위의 한 줄 상태
     private var status: (text: String, badge: AppIconBadge.State) {
-        if model.enabled && !model.isListening { return ("권한을 켜 주세요", .attention) }
-        if !model.enabled { return ("꺼져 있어요", .off) }
+        if model.enabled && !model.isListening { return (String(localized: "Turn on permissions"), .attention) }
+        if !model.enabled { return (String(localized: "status.off", defaultValue: "Off"), .off) }
         if model.countingEnabled {
-            return ("켜짐 · 오늘 \(CountFormat.full(model.typingLog.count(on: Date())))타", .ready)
+            return (String(localized: "On · \(CountFormat.full(model.typingLog.count(on: Date()))) keys today"), .ready)
         }
-        return ("켜져 있어요", .ready)
+        return (String(localized: "status.on", defaultValue: "On"), .ready)
     }
 
     private func row(_ tab: SettingsTab) -> some View {

@@ -329,7 +329,7 @@ final class GoldStyle: StyleKit, PopStyle {
 
     func milestone(_ combo: Int, at point: CGPoint, ctx: FXContext) {
         let tone = 3
-        let text = "\(combo) 콤보"
+        let text = String(localized: "\(combo) COMBO")
         let size = refSize * 0.62
         let sprite = renderGold(text, color: color(tone), size: size)
         let layer = FX.spriteLayer(sprite)

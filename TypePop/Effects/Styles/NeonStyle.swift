@@ -193,7 +193,7 @@ final class NeonStyle: StyleKit, PopStyle {
 
         var late = ctx
         late.delay = rise
-        let words = ctx.heat > 0.7 ? ["콰광!", "와장창!"] : ["팡!", "펑!", "빵!"]
+        let words = ctx.heat > 0.7 ? AppLanguage.bigWords : AppLanguage.smallWords
         let sign = FX.spriteLayer(renderNeon(words.randomElement()!, color: color(tone), size: refSize), scale: 0.95 + ctx.heat * 0.25)
         add(sign, to: ctx)
         sign.position = apex
@@ -287,7 +287,7 @@ final class NeonStyle: StyleKit, PopStyle {
 
     func milestone(_ combo: Int, at point: CGPoint, ctx: FXContext) {
         let tone = palette.count - 3
-        let sprite = renderNeon("\(combo) 콤보!", color: color(tone), size: refSize * 0.7)
+        let sprite = renderNeon(String(localized: "\(combo) COMBO!"), color: color(tone), size: refSize * 0.7)
         let layer = FX.spriteLayer(sprite)
         add(layer, to: ctx)
         layer.position = point

@@ -211,6 +211,16 @@ final class CountFormatTests: XCTestCase {
         XCTAssertEqual(CountFormat.compact(1_234_567), "123만")
         XCTAssertEqual(CountFormat.compact(99_999_999), "9,999만")
         XCTAssertEqual(CountFormat.compact(150_000_000), "1.5억")
+        // 영어: K, M, B
+        XCTAssertEqual(CountFormat.compact(9_999, korean: false), "9,999")
+        XCTAssertEqual(CountFormat.compact(10_000, korean: false), "10K")
+        XCTAssertEqual(CountFormat.compact(12_345, korean: false), "12.3K")
+        XCTAssertEqual(CountFormat.compact(99_999, korean: false), "99.9K")
+        XCTAssertEqual(CountFormat.compact(123_456, korean: false), "123K")
+        XCTAssertEqual(CountFormat.compact(1_234_567, korean: false), "1.2M")
+        XCTAssertEqual(CountFormat.compact(12_345_678, korean: false), "12.3M")
+        XCTAssertEqual(CountFormat.compact(123_456_789, korean: false), "123M")
+        XCTAssertEqual(CountFormat.compact(1_500_000_000, korean: false), "1.5B")
         XCTAssertEqual(CountFormat.full(123_456), "123,456")
     }
 }

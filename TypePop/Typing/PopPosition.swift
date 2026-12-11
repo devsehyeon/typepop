@@ -15,29 +15,29 @@ enum PopPosition: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .caret: return "커서 옆"
-        case .bottomCenter: return "아래 가운데"
-        case .bottomRight: return "오른쪽 아래"
-        case .custom: return "직접"
+        case .caret: return String(localized: "Next to cursor")
+        case .bottomCenter: return String(localized: "Bottom center")
+        case .bottomRight: return String(localized: "Bottom right")
+        case .custom: return String(localized: "Custom")
         }
     }
 
     /// 설정 창에서 쓰는 긴 이름
     var longTitle: String {
         switch self {
-        case .caret: return "커서 옆"
-        case .bottomCenter: return "화면 아래 가운데"
-        case .bottomRight: return "화면 오른쪽 아래"
-        case .custom: return "직접 정한 자리"
+        case .caret: return String(localized: "Next to cursor")
+        case .bottomCenter: return String(localized: "Bottom center of screen")
+        case .bottomRight: return String(localized: "Bottom right of screen")
+        case .custom: return String(localized: "Custom spot")
         }
     }
 
     var detail: String {
         switch self {
-        case .caret: return "깜빡이는 텍스트 커서 바로 위에서 튀어 올라 터져요."
-        case .bottomCenter: return "한 자리에서 글자만 바뀌며 터져요. 화면 공유나 녹화할 때 좋아요."
-        case .bottomRight: return "오른쪽 아래 구석에서 조용히 터져요."
-        case .custom: return "작은 과녁 창을 끌어다 놓은 곳에서 터져요."
+        case .caret: return String(localized: "Pops up and bursts right above the blinking text cursor.")
+        case .bottomCenter: return String(localized: "Letters swap in one spot as they burst. Great for screen sharing and recording.")
+        case .bottomRight: return String(localized: "Pops quietly in the bottom-right corner.")
+        case .custom: return String(localized: "Pops wherever you drag the little target window.")
         }
     }
 }

@@ -45,7 +45,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if let lastLabel, lastLabel.count == label.count, lastLabel.enabled == label.enabled { return }
         lastLabel = label
         item?.button?.image = MenuBarIcon.image(enabled: label.enabled, count: label.count)
-        item?.button?.setAccessibilityLabel(label.count.map { "TypePop, 오늘 \($0)타" } ?? "TypePop")
+        item?.button?.setAccessibilityLabel(label.count.map { String(localized: "TypePop, \($0) keys today") } ?? "TypePop")
     }
 
     // MARK: 메뉴
@@ -70,7 +70,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
 
         if let version = Updates.shared.pendingVersion {
-            let update = action("새 버전 \(version) 설치하기…", #selector(installUpdate))
+            let update = action(String(localized: "Install Version \(version)…"), #selector(installUpdate))
             update.image = NSImage(systemSymbolName: "arrow.down.circle.fill", accessibilityDescription: nil)?
                 .withSymbolConfiguration(.init(paletteColors: [.controlAccentColor]))
             menu.addItem(update)
@@ -78,20 +78,20 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         if model.enabled && !model.isListening && model.allPermissionsGranted {
             // 입력 모니터링은 켠 뒤 앱을 다시 열어야 적용된다.
-            menu.addItem(action("다시 열어서 시작하기", #selector(relaunch)))
+            menu.addItem(action(String(localized: "Reopen to Start"), #selector(relaunch)))
         } else if model.enabled && !model.isListening {
-            let permission = action("권한을 켜 주세요…", #selector(openPermissions))
+            let permission = action(String(localized: "Turn On Permissions…"), #selector(openPermissions))
             permission.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil)?
                 .withSymbolConfiguration(.init(paletteColors: [.systemOrange]))
             menu.addItem(permission)
         }
 
-        let enabled = action("TypePop 켜기", #selector(toggleEnabled))
+        let enabled = action(String(localized: "Enable TypePop"), #selector(toggleEnabled))
         enabled.state = model.enabled ? .on : .off
         menu.addItem(enabled)
 
         if let front = model.frontApp {
-            let app = action("\(front.name)에서 끄기", #selector(toggleFrontApp))
+            let app = action(String(localized: "Turn Off in \(front.name)"), #selector(toggleFrontApp))
             app.state = model.isExcluded(front.id) ? .on : .off
             if let icon = model.icon(for: front.id) {
                 let small = NSImage(size: NSSize(width: 16, height: 16), flipped: false) { rect in
@@ -104,8 +104,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
 
         menu.addItem(.separator())
-        menu.addItem(action("설정…", #selector(openSettings), key: ","))
-        menu.addItem(action("TypePop 종료", #selector(quit), key: "q"))
+        menu.addItem(action(String(localized: "Settings…"), #selector(openSettings), key: ","))
+        menu.addItem(action(String(localized: "Quit TypePop"), #selector(quit), key: "q"))
     }
 
     private func action(_ title: String, _ selector: Selector, key: String = "") -> NSMenuItem {
@@ -159,18 +159,18 @@ private struct MenuStatsView: View {
         let top = max(days.map(\.count).max() ?? 0, 1)
         HStack(alignment: .center, spacing: 14) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("오늘 친 키")
+                Text("Keys today")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
                     Text(CountFormat.full(today))
                         .font(.system(size: 22, weight: .bold, design: .rounded))
                         .monospacedDigit()
-                    Text("타")
+                    Text("keys")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
-                Text(counting ? "최근 7일 \(CountFormat.full(week))타" : "키 수 세기가 꺼져 있어요")
+                Text(counting ? "Last 7 days: \(CountFormat.full(week)) keys" : "Key counting is off")
                     .font(.system(size: 10))
                     .foregroundStyle(.tertiary)
             }
@@ -197,6 +197,6 @@ private struct MenuStatsView: View {
         .contentShape(Rectangle())
         .onHover { hovering = $0 }
         .onTapGesture(perform: onTap)
-        .help("눌러서 기록 보기")
+        .help("Click to see history")
     }
 }

@@ -9,25 +9,25 @@ struct FontChoice: Identifiable, Hashable {
 }
 
 enum FontCatalog {
-    static let styleDefault = FontChoice(id: "", title: "스타일 기본")
+    static let styleDefault = FontChoice(id: "", title: String(localized: "Style default"))
 
     static let all: [FontChoice] = [
         styleDefault,
-        FontChoice(id: "BMJUAOTF", title: "배민 주아"),
-        FontChoice(id: "BMDoHyeon-OTF", title: "배민 도현"),
-        FontChoice(id: "BMHANNAProOTF", title: "배민 한나 Pro"),
-        FontChoice(id: "BMHANNA11yrsoldOTF", title: "배민 한나 11살"),
-        FontChoice(id: "BMHANNAAirOTF", title: "배민 한나 Air"),
-        FontChoice(id: "BMYEONSUNG-OTF", title: "배민 연성"),
-        FontChoice(id: "BMKIRANGHAERANG-OTF", title: "배민 기랑해랑"),
-        FontChoice(id: "NanumPen", title: "나눔 펜"),
-        FontChoice(id: "NanumBrush", title: "나눔 붓"),
-        FontChoice(id: "JCkg", title: "궁서"),
-        FontChoice(id: "JCfg", title: "필기"),
-        FontChoice(id: "JCHEadA", title: "헤드라인"),
-        FontChoice(id: "NanumMyeongjoExtraBold", title: "나눔명조 아주 굵게"),
-        FontChoice(id: "NanumGothicExtraBold", title: "나눔고딕 아주 굵게"),
-        FontChoice(id: "AppleSDGothicNeo-Heavy", title: "애플 SD 산돌고딕 Neo"),
+        FontChoice(id: "BMJUAOTF", title: String(localized: "BM Jua")),
+        FontChoice(id: "BMDoHyeon-OTF", title: String(localized: "BM Dohyeon")),
+        FontChoice(id: "BMHANNAProOTF", title: String(localized: "BM Hanna Pro")),
+        FontChoice(id: "BMHANNA11yrsoldOTF", title: String(localized: "BM Hanna 11yrs Old")),
+        FontChoice(id: "BMHANNAAirOTF", title: String(localized: "BM Hanna Air")),
+        FontChoice(id: "BMYEONSUNG-OTF", title: String(localized: "BM Yeonsung")),
+        FontChoice(id: "BMKIRANGHAERANG-OTF", title: String(localized: "BM Kirang Haerang")),
+        FontChoice(id: "NanumPen", title: String(localized: "Nanum Pen Script")),
+        FontChoice(id: "NanumBrush", title: String(localized: "Nanum Brush Script")),
+        FontChoice(id: "JCkg", title: String(localized: "GungSeo")),
+        FontChoice(id: "JCfg", title: String(localized: "PilGi")),
+        FontChoice(id: "JCHEadA", title: String(localized: "HeadLineA")),
+        FontChoice(id: "NanumMyeongjoExtraBold", title: String(localized: "Nanum Myeongjo ExtraBold")),
+        FontChoice(id: "NanumGothicExtraBold", title: String(localized: "Nanum Gothic ExtraBold")),
+        FontChoice(id: "AppleSDGothicNeo-Heavy", title: String(localized: "Apple SD Gothic Neo")),
         FontChoice(id: "D2CodingBold", title: "D2Coding"),
     ]
 
